@@ -1,0 +1,13 @@
+slug: 1baraban
+name: 1baraban.com
+url: https://1baraban.com
+status: active
+sections:
+  - { key: research, title: Ресерч, path: docs/research }
+brand:
+  name: 1baraban
+  kind: site
+  system: house
+  accent: '#7c5cff'
+  mark: { type: monogram, text: 1B }
+  media: private

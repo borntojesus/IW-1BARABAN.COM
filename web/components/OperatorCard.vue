@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Operator } from '~/data/operators'
-import { Gift, ArrowRight, Coins, UserCheck } from 'lucide-vue-next'
+import { activeLicenses, noOutboundNotice, type Operator } from '~/data/operators'
+import { Gift, ArrowRight, Coins } from 'lucide-vue-next'
 
 type Props = {
   operator: Operator
@@ -8,17 +8,8 @@ type Props = {
 }
 const props = withDefaults(defineProps<Props>(), { variant: 'grid' })
 
-function bandColor(score: number): string {
-  if (score < 4) return 'var(--accent-danger)'
-  if (score < 6) return 'var(--accent-warn)'
-  if (score < 7.5) return 'var(--text-secondary)'
-  if (score < 9) return 'var(--accent-success)'
-  return 'var(--accent-gold)'
-}
-
-const scoreColor = computed(() => bandColor(props.operator.score))
 const primaryBonus = computed(() => props.operator.bonuses[0])
-const primaryLicense = computed(() => props.operator.licenses[0])
+const primaryLicense = computed(() => activeLicenses(props.operator)[0])
 const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
 </script>
 
@@ -37,10 +28,6 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
           <h3 class="op-name">{{ operator.name }}</h3>
           <p class="op-tagline">{{ operator.tagline }}</p>
         </div>
-        <div class="op-score" :style="{ color: scoreColor }">
-          <span class="op-score-num mono">{{ operator.score.toFixed(1) }}</span>
-          <span class="op-score-denom">/10</span>
-        </div>
       </div>
 
       <p v-if="variant !== 'compact'" class="op-tldr">{{ operator.tldr.slice(0, 180) }}…</p>
@@ -53,9 +40,7 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
           :tier="primaryLicense.tier"
           :linked="false"
         />
-        <TrustPayoutSpeedBadge :hours="operator.payoutSpeedHours" />
         <span v-if="operator.cryptoSupported" class="meta-chip mono"><Coins :size="14" aria-hidden="true" />crypto</span>
-        <span v-if="operator.kycLevel === 'soft'" class="meta-chip mono"><UserCheck :size="14" aria-hidden="true" />soft KYC</span>
       </div>
 
       <div v-if="primaryBonus && variant !== 'compact'" class="op-bonus">
@@ -71,11 +56,12 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
         <ArrowRight :size="14" aria-hidden="true" />
       </NuxtLink>
       <AffiliateCTA
+        v-if="operator.affiliateUrl"
         :operator-name="operator.name"
         :href="`/go/${operator.slug}`"
-        :score="operator.score"
         size="sm"
       />
+      <span v-else class="meta-chip mono">{{ noOutboundNotice(operator) }}</span>
     </div>
   </article>
 </template>

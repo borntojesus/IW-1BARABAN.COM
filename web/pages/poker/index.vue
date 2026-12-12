@@ -5,8 +5,8 @@ const operators = operatorsByVertical('poker')
 
 useSeoMeta({
   title: 'Best poker rooms · independent reviews',
-  description: 'Top poker rooms ranked by Trust Index. Cash-game traffic, rake structure, rakeback economics, analysed for grinder EV, not just sign-up bonuses.',
-  ogTitle: 'Best poker rooms · 1baraban Trust Index',
+  description: 'Poker room reviews. Cash-game traffic, rake structure, rakeback economics, analysed for grinder EV, not just sign-up bonuses.',
+  ogTitle: 'Poker room reviews · 1baraban',
   ogDescription: 'Rake-structure-aware reviews of major poker rooms. EV-first scoring methodology.',
 })
 

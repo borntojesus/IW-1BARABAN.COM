@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { mockOperators } from '~/data/operators'
-import { Building2, Gauge, BadgeCheck, Timer, UserCheck, Wallet, Coins, Gift } from 'lucide-vue-next'
+import { mockOperators, activeLicenses } from '~/data/operators'
+import { Building2, BadgeCheck, Wallet, Coins, Gift } from 'lucide-vue-next'
 
-const operators = [...mockOperators].sort((a, b) => b.score - a.score)
+// Editorial (data) order, no numeric ranking.
+const operators = [...mockOperators]
 
-const payout = (h: number) => (h < 24 ? `~${h}h` : `~${Math.round(h / 24)}d`)
-const topLicense = (o: (typeof operators)[number]) => o.licenses[0]?.authority ?? 'n/a'
+const topLicense = (o: (typeof operators)[number]) => activeLicenses(o)[0]?.authority ?? 'n/a'
 const bonus = (o: (typeof operators)[number]) => o.bonuses[0]?.headline ?? 'No welcome bonus'
 
 useSeoMeta({
   title: 'Compare online casinos side by side',
   description:
-    'Trust Index, licence, payout speed, KYC, minimum deposit and welcome bonus for every operator we review, in one table.',
+    'Licence, minimum deposit, crypto support and welcome bonus for every operator we review, in one table.',
 })
 </script>
 
@@ -22,7 +22,7 @@ useSeoMeta({
         <p class="eyebrow mono">compare</p>
         <h1 class="cmp-title">Every operator, side by side.</h1>
         <p class="cmp-lead">
-          Same methodology, same columns. Sorted by Trust Index. Tap a name for the full review.
+          Same methodology, same columns. Tap a name for the full review.
         </p>
       </div>
     </section>
@@ -33,10 +33,7 @@ useSeoMeta({
           <thead>
             <tr>
               <th scope="col"><span class="cmp-th"><Building2 :size="14" aria-hidden="true" />Operator</span></th>
-              <th scope="col"><span class="cmp-th"><Gauge :size="14" aria-hidden="true" />Trust Index</span></th>
               <th scope="col"><span class="cmp-th"><BadgeCheck :size="14" aria-hidden="true" />Licence</span></th>
-              <th scope="col"><span class="cmp-th"><Timer :size="14" aria-hidden="true" />Payout</span></th>
-              <th scope="col"><span class="cmp-th"><UserCheck :size="14" aria-hidden="true" />KYC</span></th>
               <th scope="col"><span class="cmp-th"><Wallet :size="14" aria-hidden="true" />Min deposit</span></th>
               <th scope="col"><span class="cmp-th"><Coins :size="14" aria-hidden="true" />Crypto</span></th>
               <th scope="col"><span class="cmp-th"><Gift :size="14" aria-hidden="true" />Welcome bonus</span></th>
@@ -53,10 +50,7 @@ useSeoMeta({
                   {{ o.name }}
                 </NuxtLink>
               </th>
-              <td class="mono cmp-score">{{ o.score.toFixed(1) }}</td>
               <td>{{ topLicense(o) }}</td>
-              <td class="mono">{{ payout(o.payoutSpeedHours) }}</td>
-              <td>{{ o.kycLevel }}</td>
               <td class="mono">€{{ o.minDepositEur }}</td>
               <td>{{ o.cryptoSupported ? 'yes' : 'no' }}</td>
               <td>{{ bonus(o) }}</td>
@@ -65,7 +59,7 @@ useSeoMeta({
         </table>
       </div>
       <p class="cmp-note">
-        Scores follow our <NuxtLink to="/methodology">public methodology</NuxtLink>. Some links are affiliate links,
+        Facts follow our <NuxtLink to="/methodology">public methodology</NuxtLink>. Some links are affiliate links,
         see the <NuxtLink to="/affiliate-disclosure">disclosure</NuxtLink>. 18+, play responsibly.
       </p>
     </section>

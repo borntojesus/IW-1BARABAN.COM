@@ -2,7 +2,6 @@
 type Props = {
   operatorName: string
   href: string
-  score?: number
   size?: 'sm' | 'md' | 'lg'
   fullWidth?: boolean
   variant?: 'primary' | 'secondary'
@@ -44,7 +43,6 @@ const showTooltip = ref(false)
     <Transition name="tip">
       <span v-if="showTooltip" class="aff-tooltip" role="tooltip">
         1baraban may earn a commission if you sign up.
-        <template v-if="score">We rated this {{ score.toFixed(1) }}/10 against our public methodology before any commercial relationship.</template>
         <NuxtLink to="/affiliate-disclosure" class="aff-tooltip-link">See full disclosure →</NuxtLink>
       </span>
     </Transition>

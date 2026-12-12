@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { mockOperators } from '~/data/operators'
 import {
-  Dices, Trophy, Spade, Sparkles, ArrowRight, ListChecks, Gauge, FileText, CalendarCheck,
+  Dices, Trophy, Spade, Sparkles, ArrowRight, ListChecks, FileText, CalendarCheck,
   Ban, Eye, BadgeCheck, Handshake, Layers, Crown, ShieldCheck, Users,
 } from 'lucide-vue-next'
 
@@ -44,12 +44,12 @@ const verticals = [
 ] as const
 
 const topOperators = computed(() =>
-  [...mockOperators].sort((a, b) => b.score - a.score).slice(0, 5)
+  // Editorial (data) order, no numeric ranking.
+  mockOperators.slice(0, 5)
 )
 
 const stats = {
   operators: mockOperators.length,
-  avgScore: (mockOperators.reduce((s, o) => s + o.score, 0) / mockOperators.length).toFixed(1),
   methodology: 'v2.4',
   lastUpdated: '2026-04-30',
 }
@@ -65,7 +65,7 @@ useSeoMeta({
 useSchemaOrg([
   defineWebPage({
     name: 'Independent iGaming Reviews',
-    description: 'Trust Index reviews of online casinos, sportsbooks, poker rooms and slot sites.',
+    description: 'Independent reviews of online casinos, sportsbooks, poker rooms and slot sites.',
   }),
   defineItemList({
     itemListElement: topOperators.value.map((op, i) => ({
@@ -88,7 +88,7 @@ useSchemaOrg([
           <span class="gradient-text-violet">you can actually trust.</span>
         </h1>
         <p class="home-tagline">
-          Trust Index scoring with public methodology. Verified licenses, real payout speeds,
+          Public methodology. Verified licenses,
           honest bonus math, and an AI concierge that won't recommend an operator we haven't reviewed.
         </p>
 
@@ -101,11 +101,6 @@ useSchemaOrg([
             <component :is="Users" class="home-stat-icon" :size="20" aria-hidden="true" />
             <p class="home-stat-value mono">{{ stats.operators }}</p>
             <p class="home-stat-label mono">operators reviewed</p>
-          </div>
-          <div class="home-stat">
-            <component :is="Gauge" class="home-stat-icon" :size="20" aria-hidden="true" />
-            <p class="home-stat-value mono">{{ stats.avgScore }}</p>
-            <p class="home-stat-label mono">average Trust Index</p>
           </div>
           <div class="home-stat">
             <component :is="FileText" class="home-stat-icon" :size="20" aria-hidden="true" />
@@ -125,7 +120,7 @@ useSchemaOrg([
       <div class="container-page">
         <header class="home-section-head">
           <h2 class="home-section-title"><Layers :size="24" aria-hidden="true" />Pick a vertical</h2>
-          <p class="home-section-sub">Each hub ranks operators by Trust Index: same methodology, vertical-specific weighting.</p>
+          <p class="home-section-sub">Each hub lists the operators we review: same methodology across verticals.</p>
         </header>
         <div class="home-vert-grid">
           <NuxtLink
@@ -152,9 +147,9 @@ useSchemaOrg([
     <section class="home-top">
       <div class="container-page">
         <header class="home-section-head">
-          <h2 class="home-section-title"><Crown :size="24" aria-hidden="true" />Top operators across all verticals</h2>
+          <h2 class="home-section-title"><Crown :size="24" aria-hidden="true" />Operators across all verticals</h2>
           <p class="home-section-sub">
-            <span class="mono">methodology v2.4</span> · sorted by editorial Trust Index
+            <span class="mono">methodology v2.4</span>
           </p>
         </header>
         <div class="home-op-grid">

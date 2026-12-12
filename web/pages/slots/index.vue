@@ -6,8 +6,8 @@ const cryptoCount = operators.filter(o => o.cryptoSupported).length
 
 useSeoMeta({
   title: 'Best slot sites · independent reviews',
-  description: 'Top slot sites ranked by Trust Index. Provider depth, RTP transparency, free-spin terms: slot site reviews focused on long-run player value.',
-  ogTitle: 'Best slot sites · 1baraban Trust Index',
+  description: 'Slot site reviews. Provider depth, RTP transparency, free-spin terms: slot site reviews focused on long-run player value.',
+  ogTitle: 'Slot site reviews · 1baraban',
   ogDescription: 'Provider-depth and RTP-transparency-aware slot site reviews. Free-spin terms decoded.',
 })
 

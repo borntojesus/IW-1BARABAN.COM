@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mockOperators, type Operator } from '~/data/operators'
+import { mockOperators, activeLicenses, noOutboundNotice, type Operator } from '~/data/operators'
 import { Check, X, Gift, Landmark, BadgeCheck, ClipboardCheck, Layers, ThumbsUp, ThumbsDown, ExternalLink, Scale } from 'lucide-vue-next'
 
 const route = useRoute()
@@ -20,7 +20,6 @@ const related = computed(() =>
       o.slug !== op.slug &&
       o.verticals.some(v => op.verticals.includes(v))
     )
-    .sort((a, b) => b.score - a.score)
     .slice(0, 3)
 )
 
@@ -33,12 +32,6 @@ function tierLabel(t: 'tier1' | 'tier2' | 'offshore'): string {
   return 'Offshore'
 }
 
-function fmtPayout(h: number): string {
-  if (h <= 1) return 'under 1 hour'
-  if (h < 24) return `~${h} hours`
-  return `${Math.round(h / 24)}d`
-}
-
 function bonusValueAfterWagering(b: typeof primaryBonus.value): string {
   if (!b || !b.bonusEur || !b.wagering) return 'n/a'
   const ev = b.bonusEur * (1 - 0.04 * b.wagering * 0.97)
@@ -47,9 +40,9 @@ function bonusValueAfterWagering(b: typeof primaryBonus.value): string {
 }
 
 useSeoMeta({
-  title: `${op.name} review · Trust Index ${op.score.toFixed(1)}/10`,
+  title: `${op.name} review`,
   description: `${op.tldr.slice(0, 155)}…`,
-  ogTitle: `${op.name}: Trust Index ${op.score.toFixed(1)}/10`,
+  ogTitle: `${op.name} review`,
   ogDescription: op.tldr.slice(0, 200),
   ogType: 'article',
 })
@@ -83,12 +76,6 @@ useSchemaOrg([
       name: op.name,
       url: op.websiteUrl,
     },
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: op.score,
-      bestRating: 10,
-      worstRating: 0,
-    },
   },
 ])
 </script>
@@ -114,39 +101,31 @@ useSchemaOrg([
             <p class="rev-tagline">{{ op.tagline }}</p>
             <div class="rev-meta-row">
               <TrustLicenseBadge
-                v-for="lic in op.licenses"
+                v-for="lic in activeLicenses(op)"
                 :key="lic.authority"
                 :authority="lic.authority"
                 :number="lic.number"
                 :register-url="lic.registerUrl"
                 :tier="lic.tier"
               />
-              <TrustPayoutSpeedBadge :hours="op.payoutSpeedHours" />
+              <span
+                v-for="lic in op.licenses.filter(l => l.status === 'surrendered')"
+                :key="`${lic.authority}-surrendered`"
+                class="rev-chip mono"
+              >{{ lic.authority }}: licence surrendered</span>
               <span v-if="op.cryptoSupported" class="rev-chip mono">crypto</span>
-              <span class="rev-chip mono">{{ op.kycLevel }} KYC</span>
             </div>
 
             <div class="rev-hero-actions">
               <AffiliateCTA
+                v-if="op.affiliateUrl"
                 :operator-name="op.name"
                 :href="`/go/${op.slug}`"
-                :score="op.score"
                 size="lg"
               />
-              <a href="#methodology" class="rev-secondary mono">how we scored {{ op.name }}</a>
+              <span v-else class="rev-chip mono">{{ noOutboundNotice(op) }}</span>
+              <a href="#methodology" class="rev-secondary mono">how we review {{ op.name }}</a>
             </div>
-          </div>
-
-          <div class="rev-hero-right">
-            <TrustIndexGauge
-              :score="op.score"
-              :score-prev="op.scorePrev"
-              :verified-date="op.lastVerified"
-              :next-review-date="op.nextReviewDue"
-              :reviewer="op.reviewer"
-              :sub-scores="op.subScores"
-              :vertical="op.verticals[0]"
-            />
           </div>
         </div>
         <figure v-if="op.screenshot" class="rev-shot">
@@ -215,20 +194,12 @@ useSchemaOrg([
         <table class="rev-table">
           <tbody>
             <tr>
-              <th>Withdrawal speed</th>
-              <td class="mono">{{ fmtPayout(op.payoutSpeedHours) }}</td>
-            </tr>
-            <tr>
               <th>Minimum deposit</th>
               <td class="mono">€{{ op.minDepositEur }}</td>
             </tr>
             <tr>
               <th>Crypto support</th>
               <td>{{ op.cryptoSupported ? 'Yes' : 'No' }}</td>
-            </tr>
-            <tr>
-              <th>KYC threshold</th>
-              <td>{{ op.kycLevel === 'none' ? 'None' : op.kycLevel === 'soft' ? 'Soft (volume-based)' : 'Full at signup' }}</td>
             </tr>
             <tr>
               <th>Methods</th>
@@ -249,6 +220,10 @@ useSchemaOrg([
             <p class="rev-license-auth">{{ lic.authority }}</p>
             <p class="rev-license-meta mono">
               <span>{{ tierLabel(lic.tier) }}</span>
+              <template v-if="lic.status === 'surrendered'">
+                <span aria-hidden="true"> · </span>
+                <span>surrendered, not active</span>
+              </template>
               <template v-if="lic.number">
                 <span aria-hidden="true"> · </span>
                 <span>#{{ lic.number }}</span>
@@ -267,25 +242,12 @@ useSchemaOrg([
       </section>
 
       <section class="rev-section" id="methodology">
-        <h2 class="rev-h2"><ClipboardCheck :size="22" aria-hidden="true" />How we scored {{ op.name }}</h2>
+        <h2 class="rev-h2"><ClipboardCheck :size="22" aria-hidden="true" />How we review {{ op.name }}</h2>
         <p class="rev-methodology-intro">
-          We score every operator against six pillars on the same 10-point scale,
-          weighted by what materially affects player outcomes. The same 6-pillar
-          framework runs across every vertical: vertical-specific weights live
-          in our <NuxtLink to="/methodology" class="rev-inline-link"><Scale :size="14" aria-hidden="true" />public methodology</NuxtLink>.
+          What we check and where the facts come from is described in our
+          <NuxtLink to="/methodology" class="rev-inline-link"><Scale :size="14" aria-hidden="true" />public methodology</NuxtLink>.
+          We do not publish a numeric rating.
         </p>
-        <table class="rev-table">
-          <thead>
-            <tr><th>Pillar</th><th>Weight</th><th>{{ op.name }} score</th></tr>
-          </thead>
-          <tbody>
-            <tr v-for="sub in op.subScores" :key="sub.label">
-              <th>{{ sub.label }}<span v-if="sub.count" class="rev-table-count"> (n={{ sub.count }})</span></th>
-              <td class="mono">{{ sub.weight }}%</td>
-              <td class="mono">{{ sub.score.toFixed(1) }}</td>
-            </tr>
-          </tbody>
-        </table>
         <p class="rev-methodology-foot mono">
           Verified {{ op.lastVerified }} by
           <NuxtLink :to="op.reviewer.href">{{ op.reviewer.name }}</NuxtLink>

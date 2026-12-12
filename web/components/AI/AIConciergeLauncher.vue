@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const open = ref(false)
 const route = useRoute()
-const { messages, isStreaming, send } = useChat()
+const router = useRouter()
+const { messages, isStreaming } = useChat()
 const input = ref('')
 const sheet = ref<HTMLDivElement | null>(null)
 
@@ -14,12 +15,13 @@ watch(open, (v) => {
   }
 })
 
+// The real chat lives on /ask (age gate, Turnstile); the sheet hands the question over.
 async function handleSend() {
-  const text = input.value
-  if (!text.trim()) return
+  const text = input.value.trim()
+  if (!text) return
   input.value = ''
-  await send(text)
-  scrollToBottom()
+  open.value = false
+  await router.push(`/ask?q=${encodeURIComponent(text)}`)
 }
 
 async function scrollToBottom() {
@@ -71,7 +73,7 @@ onMounted(() => {
                 <BrandMark size="sm" :with-wordmark="false" />
                 <div>
                   <p class="ai-sheet-name">1baraban Concierge</p>
-                  <p class="ai-sheet-sub mono">stub · backend ships next</p>
+                  <p class="ai-sheet-sub mono">licensed UK operators only · 18+</p>
                 </div>
               </div>
               <button class="ai-sheet-close" type="button" aria-label="Close" @click="close">
@@ -83,8 +85,8 @@ onMounted(() => {
 
             <div ref="sheet" class="ai-sheet-body">
               <div v-if="!messages.length" class="ai-sheet-empty">
-                <p class="ai-empty-title">Ask anything about online gambling.</p>
-                <p class="ai-empty-sub">I search 5 vetted operators in our database and never recommend anything we haven't reviewed.</p>
+                <p class="ai-empty-title">Find a licensed place to bet.</p>
+                <p class="ai-empty-sub">Ask about an event, a betting app or a payment method. I only suggest operators we checked on the UK Gambling Commission register.</p>
               </div>
               <AIChatMessage v-for="(m, i) in messages" :key="i" :message="m" />
               <div v-if="isStreaming" class="ai-thinking">
@@ -109,7 +111,7 @@ onMounted(() => {
             </form>
 
             <div class="ai-sheet-disclaimer mono">
-              AI may be inaccurate. Verify operator T&Cs. 18+. Gamble responsibly.
+              Answers can be wrong. Check the operator's terms. 18+. Gamble responsibly.
             </div>
           </div>
         </div>

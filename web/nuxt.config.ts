@@ -26,13 +26,36 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/tokens.css", "~/assets/css/main.css"],
 
+  // Chat API on the homelab (docs/research/ai-chat-plan.md). Overridable at build time:
+  // NUXT_PUBLIC_CHAT_API_BASE=http://localhost:8787, NUXT_PUBLIC_TURNSTILE_SITE_KEY=...
+  // An empty Turnstile key (dev) means no widget and no token is sent.
+  // Fleet port registry: 1baraban dev = 1121 (the chat API allows CORS from it in dev).
+  devServer: { port: 1121 },
+
+  runtimeConfig: {
+    public: {
+      chatApiBase: "https://api.1baraban.com",
+      turnstileSiteKey: "",
+    },
+  },
+
   app: {
     pageTransition: false,
     head: {
       htmlAttrs: { lang: "en" },
       link: [
-        { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
-        { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "32x32",
+          href: "/favicon-32.png",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "192x192",
+          href: "/icon-192.png",
+        },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "preconnect", href: "https://1baraban.com" },
       ],
@@ -114,7 +137,11 @@ export default defineNuxtConfig({
     // /_nuxt is dropped (fleet rule: no noindex anywhere).
     "nitro:init"(nitro) {
       const body =
-        mockOperators.map((o) => `/go/${o.slug}  ${o.affiliateUrl}  302`).join("\n") + "\n";
+        mockOperators
+          // affiliateUrl null = no outbound link (e.g. licence surrendered): no rule, /go/<slug> 404s
+          .filter((o) => o.affiliateUrl)
+          .map((o) => `/go/${o.slug}  ${o.affiliateUrl}  302`)
+          .join("\n") + "\n";
       nitro.hooks.hook("compiled", () => {
         const out = nitro.options.output.publicDir;
         mkdirSync(out, { recursive: true });
@@ -141,7 +168,10 @@ export default defineNuxtConfig({
             const t = readFileSync(`${out}/${f}`, "utf8");
             writeFileSync(
               `${out}/${f}`,
-              t.replace(/<meta name="robots" content="noindex, nofollow"\s*\/?>/g, ""),
+              t.replace(
+                /<meta name="robots" content="noindex, nofollow"\s*\/?>/g,
+                "",
+              ),
             );
           } catch {}
         }

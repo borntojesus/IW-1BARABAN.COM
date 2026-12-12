@@ -1,37 +1,143 @@
 <script setup lang="ts">
 import AIChatMessage from '~/components/AI/AIChatMessage.vue'
+import { MAX_QUESTION } from '~/composables/useChat'
 
 const route = useRoute()
-const { messages, isStreaming, send, reset } = useChat()
+const config = useRuntimeConfig()
+const { messages, isStreaming, blocked, initBlock, send, reset } = useChat()
+const { verified, declined, init: initAge, confirm: confirmAge, decline: declineAge } = useAgeGate()
 const input = ref('')
 const scroller = ref<HTMLDivElement | null>(null)
+const mounted = ref(false)
+const pendingQuery = ref('')
 
 const initialQuery = computed(() => {
   const q = route.query.q
-  return Array.isArray(q) ? q[0] : q ?? ''
+  return Array.isArray(q) ? q[0] ?? '' : q ?? ''
 })
 
+// The chat opens only after the visitor confirms they are 18+ (remembered in localStorage).
+const canChat = computed(() => mounted.value && verified.value && !blocked.value)
+
 const starters = [
-  'Best slot sites in EU with low wagering',
-  'Crypto casinos with sub-1-hour BTC withdrawals',
-  'Sportsbooks with cash-out and bet builder, EU-licensed',
-  'Casinos that accept Trustly with same-day payouts',
-  'Soft KYC operators for under €5k volume',
-  'Tier-1 licensed casinos for UK players',
+  'Where can I bet on Joshua vs Fury in the UK?',
+  'Which betting app accepts PayPal?',
+  'Is Betway licensed in the UK?',
+  'Which UK bookmakers have an app for iPhone?',
+  'How do I check if a bookmaker is licensed?',
+  'What are the terms of the 888sport welcome offer?',
 ]
+
+const faq = [
+  {
+    q: 'What can I ask here?',
+    a: 'Ask where you can bet on an event in the UK, which betting app takes a payment method such as PayPal, whether a bookmaker holds a UK Gambling Commission licence, or what a welcome offer requires. Answers come from facts we checked ourselves, each with a check date.',
+  },
+  {
+    q: 'Do you give betting tips or predictions?',
+    a: 'No. We do not say who will win, which odds are good or how to stake. We only help you find a licensed operator and its terms.',
+  },
+  {
+    q: 'Which operators can the chat suggest?',
+    a: 'Only operators that hold an active UK Gambling Commission licence on the public register when we last checked. Offshore sites and sites that are not covered by GAMSTOP are never suggested.',
+  },
+  {
+    q: 'Are the suggestions adverts?',
+    a: 'Yes. Operator cards are marked Ad because we may be paid when you join through our links. Payment does not decide which operators are shown. The order follows our published methodology.',
+  },
+  {
+    q: 'What happens to my question?',
+    a: 'Your question goes to our own server so we can answer it. We keep questions for up to 30 days to improve the answers and never keep your IP address in readable form. Our privacy page has the details.',
+  },
+  {
+    q: 'Where can I get help with gambling?',
+    a: 'In Great Britain, call the National Gambling Helpline on 0808 8020 133 (free, 24/7), visit BeGambleAware.org or GamCare, or block all UK licensed sites at once with GAMSTOP.',
+  },
+] as const
+
+// Cloudflare Turnstile: loaded only on this page and only when a site key is configured.
+const turnstileKey = String(config.public.turnstileSiteKey || '')
+const turnstileBox = ref<HTMLDivElement | null>(null)
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string
+  execute: (id: string) => void
+  reset: (id: string) => void
+}
+let widgetId: string | null = null
+let tokenWaiter: ((t: string | undefined) => void) | null = null
+
+if (turnstileKey) {
+  useHead({
+    script: [
+      {
+        key: 'turnstile',
+        src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
+        async: true,
+        defer: true,
+      },
+    ],
+  })
+}
+
+function turnstile(): TurnstileApi | undefined {
+  return (globalThis as unknown as { turnstile?: TurnstileApi }).turnstile
+}
+
+async function ensureWidget(): Promise<boolean> {
+  if (widgetId) return true
+  for (let i = 0; i < 50 && !turnstile(); i++) await new Promise(r => setTimeout(r, 100))
+  const ts = turnstile()
+  if (!ts || !turnstileBox.value) return false
+  widgetId = ts.render(turnstileBox.value, {
+    sitekey: turnstileKey,
+    execution: 'execute',
+    appearance: 'interaction-only',
+    theme: 'auto',
+    callback: (t: string) => { tokenWaiter?.(t); tokenWaiter = null },
+    'error-callback': () => { tokenWaiter?.(undefined); tokenWaiter = null },
+    'expired-callback': () => {},
+  })
+  return true
+}
+
+// A fresh single-use token per question; undefined when Turnstile is off (dev).
+async function getToken(): Promise<string | undefined> {
+  if (!turnstileKey) return undefined
+  if (!(await ensureWidget()) || !widgetId) return undefined
+  const ts = turnstile()!
+  return new Promise<string | undefined>((resolve) => {
+    const timer = setTimeout(() => { tokenWaiter = null; resolve(undefined) }, 15000)
+    tokenWaiter = (t) => { clearTimeout(timer); resolve(t) }
+    ts.reset(widgetId!)
+    ts.execute(widgetId!)
+  })
+}
+
+async function ask(text: string) {
+  if (!canChat.value) return
+  await send(text, getToken)
+  await scrollToBottom()
+}
 
 async function handleSend() {
   const q = input.value.trim()
   if (!q || isStreaming.value) return
   input.value = ''
-  await send(q)
-  await scrollToBottom()
+  await ask(q)
 }
 
 async function handleStarter(text: string) {
   if (isStreaming.value) return
-  await send(text)
-  await scrollToBottom()
+  await ask(text)
+}
+
+async function handleConfirmAge() {
+  confirmAge()
+  if (pendingQuery.value && !messages.value.length) {
+    const q = pendingQuery.value
+    pendingQuery.value = ''
+    await ask(q)
+  }
 }
 
 async function scrollToBottom() {
@@ -41,18 +147,26 @@ async function scrollToBottom() {
 }
 
 onMounted(async () => {
+  initAge()
+  initBlock()
+  mounted.value = true
   if (initialQuery.value && !messages.value.length) {
-    await send(initialQuery.value)
-    await scrollToBottom()
+    if (canChat.value) await ask(initialQuery.value)
+    else pendingQuery.value = initialQuery.value
   }
 })
 
 watch(messages, () => scrollToBottom(), { deep: true })
 
 useSeoMeta({
-  title: 'Concierge: ask anything about online gambling',
-  description: 'AI concierge that searches our reviewed-operators database. Ask in plain English, get matched operators with citations.',
+  title: 'Ask 1baraban: where to bet in the UK, licensed bookmakers and apps',
+  description: 'Ask where to bet on an event in the UK, which betting app takes PayPal or whether a bookmaker is licensed. Answers use only operators we checked on the UK Gambling Commission register.',
 })
+
+useSchemaOrg([
+  defineWebPage({ '@type': 'FAQPage' }),
+  ...faq.map(f => defineQuestion({ name: f.q, acceptedAnswer: f.a })),
+])
 </script>
 
 <template>
@@ -60,17 +174,57 @@ useSeoMeta({
     <section class="ask-hero hero-gradient">
       <div class="container-narrow ask-hero-inner">
         <p class="ask-eyebrow mono">1baraban concierge</p>
-        <h1 class="ask-title">Ask anything about online gambling.</h1>
+        <h1 class="ask-title">Find a licensed place to bet.</h1>
         <p class="ask-tagline">
-          Plain-English search across our reviewed operators. Every recommendation
-          comes from our database, never invented, never inflated.
+          Ask about an event, a betting app or a payment method. Answers use only
+          operators we checked on the UK Gambling Commission register, with the
+          licence number and the date we checked it.
         </p>
       </div>
     </section>
 
     <section class="container-narrow ask-shell">
+      <div class="ask-intro">
+        <p>
+          The concierge looks up our own operator data and shows the bookmakers
+          that match your question, with their licence, app links and the terms
+          we could confirm. It does not give tips, predictions or betting advice,
+          and it never suggests offshore sites. 18+ only.
+        </p>
+      </div>
+
       <div ref="scroller" class="ask-scroll">
-        <div v-if="!messages.length" class="ask-empty">
+        <div v-if="!mounted" class="ask-empty">
+          <p class="ask-empty-title">Loading the concierge…</p>
+        </div>
+
+        <div v-else-if="declined || blocked" class="ask-empty ask-gate" role="region" aria-label="Safer gambling">
+          <p class="ask-empty-title">The concierge is for adults only.</p>
+          <p class="ask-gate-text">
+            Gambling is illegal under 18 in the UK. If gambling is worrying you or
+            someone you know, free and confidential help is available.
+          </p>
+          <ul class="ask-gate-links">
+            <li><a href="https://www.begambleaware.org/" target="_blank" rel="noopener">BeGambleAware.org</a></li>
+            <li><a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener">GamCare</a>, National Gambling Helpline <span class="mono">0808 8020 133</span></li>
+            <li><a href="https://www.gamstop.co.uk/" target="_blank" rel="noopener">GAMSTOP</a> self-exclusion</li>
+            <li><NuxtLink to="/responsible-gambling">Our responsible gambling page</NuxtLink></li>
+          </ul>
+        </div>
+
+        <div v-else-if="!verified" class="ask-empty ask-gate" role="region" aria-labelledby="ask-gate-title">
+          <p id="ask-gate-title" class="ask-empty-title">Are you 18 or over?</p>
+          <p class="ask-gate-text">
+            This concierge talks about real-money betting. Please confirm your age
+            before you ask your first question.
+          </p>
+          <div class="ask-gate-actions">
+            <button type="button" class="ask-send" @click="handleConfirmAge">Yes, I am 18+</button>
+            <button type="button" class="ask-reset mono" @click="declineAge()">No, I am under 18</button>
+          </div>
+        </div>
+
+        <div v-else-if="!messages.length" class="ask-empty">
           <p class="ask-empty-title">Try one of these to start</p>
           <div class="ask-starters">
             <button
@@ -85,7 +239,7 @@ useSeoMeta({
             </button>
           </div>
           <p class="ask-empty-foot mono">
-            stub backend · responses come from the local mock dataset until the Strapi + AI Gateway pipeline ships
+            answers come from our checked operator data · no tips or predictions · 18+
           </p>
         </div>
 
@@ -105,7 +259,8 @@ useSeoMeta({
           placeholder="Ask the concierge…"
           aria-label="Ask the concierge"
           autocomplete="off"
-          :disabled="isStreaming"
+          :maxlength="MAX_QUESTION"
+          :disabled="isStreaming || !canChat"
         />
         <button
           v-if="messages.length"
@@ -116,18 +271,33 @@ useSeoMeta({
         >
           new chat
         </button>
-        <button type="submit" class="ask-send" :disabled="!input.trim() || isStreaming" aria-label="Send">
+        <button type="submit" class="ask-send" :disabled="!input.trim() || isStreaming || !canChat" aria-label="Send">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8h10m0 0L9 4m4 4l-4 4" />
           </svg>
           <span>Send</span>
         </button>
       </form>
+      <div v-if="turnstileKey" ref="turnstileBox" class="ask-turnstile" />
 
       <p class="ask-disclaimer mono">
-        AI may be inaccurate. Verify operator T&Cs at the source. 18+. Gamble responsibly:
+        Answers can be wrong. Check the operator's terms at the source. 18+. Gamble responsibly:
         <a href="https://www.begambleaware.org/" rel="noopener" target="_blank">BeGambleAware</a>.
       </p>
+
+      <section class="ask-faq" aria-labelledby="ask-faq-title">
+        <h2 id="ask-faq-title" class="ask-faq-title">Questions about the concierge</h2>
+        <div v-for="f in faq" :key="f.q" class="ask-faq-item">
+          <h3 class="ask-faq-q">{{ f.q }}</h3>
+          <p class="ask-faq-a">{{ f.a }}</p>
+        </div>
+        <p class="ask-faq-a">
+          More: <NuxtLink to="/methodology">how we check operators</NuxtLink>,
+          <NuxtLink to="/affiliate-disclosure">how we make money</NuxtLink>,
+          <NuxtLink to="/privacy">privacy</NuxtLink>,
+          <NuxtLink to="/responsible-gambling">responsible gambling</NuxtLink>.
+        </p>
+      </section>
     </section>
   </div>
 </template>
@@ -307,4 +477,64 @@ useSeoMeta({
 }
 .ask-disclaimer a { color: var(--text-tertiary); border-bottom: 1px dotted var(--text-tertiary); }
 .ask-disclaimer a:hover { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+
+.ask-intro p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.ask-gate-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto var(--space-5);
+}
+.ask-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.ask-gate-actions .ask-reset { height: 44px; padding: 0 var(--space-4); }
+.ask-gate-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.ask-gate-links a { color: var(--accent-primary); border-bottom: 1px dotted var(--accent-primary); }
+.ask-turnstile:empty { display: none; }
+
+.ask-faq {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+.ask-faq-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-5);
+}
+.ask-faq-item { margin-bottom: var(--space-5); }
+.ask-faq-q {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2);
+}
+.ask-faq-a {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+.ask-faq-a a { color: var(--accent-primary); border-bottom: 1px dotted var(--accent-primary); }
 </style>

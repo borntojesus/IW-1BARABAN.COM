@@ -1,0 +1,63 @@
+# Chat API: checks on every push that touches api/ or data/, deploy to the homelab CT when enabled.
+# Runner: self hosted on CT 229 (labels self-hosted, homelab). Deploy stays off until
+# repo variable API_DEPLOY_ENABLED is 'true' (see deploy/api/RUNBOOK.md).
+name: api
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/**"
+      - "data/**"
+      - ".github/workflows/api.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: api
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: [self-hosted, homelab]
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: api/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: api/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm lint:data
+      - run: pnpm eval
+
+  deploy:
+    needs: check
+    if: vars.API_DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, homelab]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rsync api and data to the CT (restricted key, rrsync)
+        env:
+          SSH_KEY: ${{ secrets.API_DEPLOY_SSH_KEY }}
+          HOST: ${{ vars.API_DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/deploy_key"
+          install -m 600 /dev/null "$key"
+          printf '%s\n' "$SSH_KEY" > "$key"
+          ssh_cmd="ssh -i $key -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          rsync -a --delete --exclude node_modules --exclude logs -e "$ssh_cmd" api data "onebaraban@$HOST:/"
+          echo "${GITHUB_SHA}" > "$RUNNER_TEMP/.deployed"
+          rsync -a -e "$ssh_cmd" "$RUNNER_TEMP/.deployed" "onebaraban@$HOST:/.deployed"
+          rm -f "$key"
+      - name: Health
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors https://api.1baraban.com/health

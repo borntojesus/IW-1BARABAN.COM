@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart 1baraban-api after a deploy
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart 1baraban-api.service

@@ -1,0 +1,31 @@
+# /etc/systemd/system/1baraban-api.service on the 1baraban-api CT (see RUNBOOK.md).
+[Unit]
+Description=1baraban.com chat API (Hono, template + Codex engines)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=onebaraban
+Group=onebaraban
+WorkingDirectory=/opt/1baraban-api/api
+EnvironmentFile=/etc/1baraban-api.env
+Environment=NODE_ENV=production
+Environment=DATA_DIR=/opt/1baraban-api/data
+# Dependencies follow the deployed lockfile; a failed install keeps the unit from starting.
+ExecStartPre=/usr/bin/env pnpm install --frozen-lockfile --prod
+ExecStart=/opt/1baraban-api/api/node_modules/.bin/tsx src/server.ts
+Restart=always
+RestartSec=5
+MemoryMax=512M
+TasksMax=128
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectControlGroups=true
+LogsDirectory=1baraban-api
+StateDirectory=1baraban-api
+
+[Install]
+WantedBy=multi-user.target

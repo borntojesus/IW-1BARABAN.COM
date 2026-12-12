@@ -1,0 +1,10 @@
+# Restarts the API when CI drops a new .deployed stamp. The deploy key can only
+# rsync into /opt/1baraban-api (rrsync), so it never needs sudo.
+[Unit]
+Description=Watch for a new 1baraban-api deploy
+
+[Path]
+PathChanged=/opt/1baraban-api/.deployed
+
+[Install]
+WantedBy=multi-user.target

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { operatorsByVertical } from '~/data/operators'
+import { operatorsByVertical, activeLicenses } from '~/data/operators'
 
 const operators = operatorsByVertical('sportsbook')
-const tier1Count = operators.filter(o => o.licenses.some(l => l.tier === 'tier1')).length
+const tier1Count = operators.filter(o => activeLicenses(o).some(l => l.tier === 'tier1')).length
 
 useSeoMeta({
   title: 'Best sportsbooks · independent reviews',
-  description: 'Top sportsbooks ranked by Trust Index. Pre-match and live odds, bet builder, cash-out, plus license verification and payout testing.',
-  ogTitle: 'Best sportsbooks · 1baraban Trust Index',
+  description: 'Sportsbook reviews. Pre-match and live odds, bet builder, cash-out, plus license verification and payout testing.',
+  ogTitle: 'Sportsbook reviews · 1baraban',
   ogDescription: `${operators.length} sportsbooks reviewed. ${tier1Count} tier-1 licensed. Methodology v2.4.`,
 })
 

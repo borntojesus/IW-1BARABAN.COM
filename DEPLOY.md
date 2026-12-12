@@ -30,8 +30,9 @@ cd web && pnpm install --frozen-lockfile && pnpm generate   # output: web/dist
 
 Expect 49 prerendered routes and `Total errors: 0` from the link checker.
 `/go/<slug>` redirects are written into `web/dist/_redirects` by a nitro hook in
-`nuxt.config.ts` (every operator in `data/operators.ts`, to its `affiliateUrl`); they are excluded from prerender
-and the link checker.
+`nuxt.config.ts` (every operator in `data/operators.ts` with a non-null `affiliateUrl`, to that URL); they are excluded from prerender
+and the link checker. Query strings (`?src=chat`) do not affect matching and are not passed on; see
+`web/README.md`, "Outbound /go links and partner tracking".
 
 ## Deploy (prebuilt)
 

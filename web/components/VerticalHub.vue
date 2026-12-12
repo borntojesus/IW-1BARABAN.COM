@@ -37,8 +37,8 @@ defineProps<Props>()
 
     <section class="container-page vh-list">
       <div class="vh-list-head">
-        <h2 class="vh-list-title">Top {{ vertical }} operators by Trust Index</h2>
-        <p class="vh-list-sub mono">methodology v2.4 · sorted by editorial score</p>
+        <h2 class="vh-list-title">The {{ vertical }} operators we review</h2>
+        <p class="vh-list-sub mono">methodology v2.4</p>
       </div>
       <div class="vh-grid">
         <OperatorCard v-for="op in operators" :key="op.slug" :operator="op" />

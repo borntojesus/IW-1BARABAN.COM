@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import { operatorsByVertical } from '~/data/operators'
+import { operatorsByVertical, activeLicenses } from '~/data/operators'
 
 const operators = operatorsByVertical('casino')
-const avgPayout = (operators.reduce((s, o) => s + o.payoutSpeedHours, 0) / operators.length).toFixed(0)
-const tier1Count = operators.filter(o => o.licenses.some(l => l.tier === 'tier1')).length
+const tier1Count = operators.filter(o => activeLicenses(o).some(l => l.tier === 'tier1')).length
 
 useSeoMeta({
   title: 'Best online casinos · independent reviews',
-  description: 'Top online casinos ranked by Trust Index. Verified licenses, real payout speeds, honest bonus math. EU and global. Methodology v2.4.',
-  ogTitle: 'Best online casinos · 1baraban Trust Index',
-  ogDescription: `${operators.length} casinos reviewed. ${tier1Count} tier-1 licensed. Average withdrawal time: ${avgPayout}h.`,
+  description: 'Online casino reviews. Verified licenses, honest bonus math. EU and global. Methodology v2.4.',
+  ogTitle: 'Online casino reviews · 1baraban',
+  ogDescription: `${operators.length} casinos reviewed. ${tier1Count} tier-1 licensed.`,
 })
 
 useSchemaOrg([
@@ -35,7 +34,6 @@ useSchemaOrg([
     :facts="[
       { label: 'operators reviewed', value: String(operators.length) },
       { label: 'tier-1 licensed', value: String(tier1Count) },
-      { label: 'avg payout time', value: `${avgPayout}h` },
       { label: 'methodology', value: 'v2.4' },
     ]"
   />

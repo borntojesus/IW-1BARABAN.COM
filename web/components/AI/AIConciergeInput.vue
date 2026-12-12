@@ -9,17 +9,17 @@ const router = useRouter()
 const input = ref('')
 const placeholderIdx = ref(0)
 const placeholders = [
-  'Crypto casino with sub-1-hour BTC payouts and low wagering…',
-  'Best UK-licensed slot site for high-RTP Pragmatic games…',
-  'Casinos that accept Trustly with 24-hour withdrawals…',
-  'Sportsbook with cash-out and bet builder, EU-licensed…',
-  'Crypto casino with no KYC under €5k…',
+  'Where can I bet on Joshua vs Fury in the UK?',
+  'Which betting app accepts PayPal?',
+  'Is Betway licensed in the UK?',
+  'Which UK bookmakers have an app for iPhone?',
+  'What are the terms of the 888sport welcome offer?',
 ]
 const starters = [
-  'Best slots casinos in EU',
-  'Fastest crypto withdrawals',
-  'Casinos with low wagering bonuses',
-  'Soft KYC operators',
+  'Bet on Joshua vs Fury in the UK',
+  'Betting apps with PayPal',
+  'Is a bookmaker licensed?',
+  'UK betting apps for iPhone',
 ]
 
 let interval: ReturnType<typeof setInterval> | null = null

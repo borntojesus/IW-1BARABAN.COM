@@ -1,7 +1,7 @@
 # 1baraban-api
 
 Chat API for the 1baraban.com widget. Plan: `../docs/research/ai-chat-plan.md` (v2), phases P0, P1, P2 code and the P4 eval set.
-Node 22, TypeScript, Hono, pnpm 11. Runs on a homelab CT behind tunnel `1baraban-homelab` (`../deploy/api/RUNBOOK.md`). Not deployed yet.
+Node 22, TypeScript, Hono, pnpm 11. Runs on a homelab CT behind tunnel `1baraban-homelab` (`../deploy/api/RUNBOOK.md`). Deployed 2026-12-12 on CT 276 with `ENGINE=template`; public hostname waits for DNS (RUNBOOK, Owner actions).
 
 ```sh
 pnpm install

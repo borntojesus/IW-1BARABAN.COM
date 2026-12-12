@@ -3,25 +3,27 @@
 A tunnel of its own, `1baraban-homelab`, so this service never touches `homelab-trinity`.
 No Cloudflare Access in front of it (fleet rule): the API is public and guarded by Turnstile, CORS and rate limits.
 
-## Ingress (`/etc/cloudflared/config.yml` on the API CT)
+## As built (2026-12-12)
 
-```yaml
-tunnel: 1baraban-homelab
-credentials-file: /etc/cloudflared/1baraban-homelab.json
-ingress:
-  - hostname: api.1baraban.com
-    service: http://localhost:8787
-    originRequest:
-      connectTimeout: 10s
-  - service: http_status:404
+| item      | value                                                                                                                                                                 |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| tunnel    | `1baraban-homelab`, id `4a0e3ad6-b66a-44cc-a7ac-9a4cc14f8342`, remotely managed (`config_src: cloudflare`)                                                            |
+| account   | `6bdf0f7918b89392f43859b4d6aec9a8` (borntojesus, same account as the `1baraban.com` zone)                                                                             |
+| ingress   | `api.1baraban.com` -> `http://localhost:8787`, catch-all `http_status:404` (config version 1)                                                                         |
+| connector | CT 276 `1baraban-api`, `cloudflared.service` (apt `pkg.cloudflare.com`, `--no-autoupdate`), `tunnel run --token-file /etc/cloudflared/token` (0600 root)              |
+| metrics   | `:9306` on the CT (`/ready`, `/metrics`)                                                                                                                              |
+| token     | gateway vault, item `cloudflare-1baraban tunnel 1baraban-homelab (connector token)` (id `myyq5jqrw2tgjgsu5lklanaqlu`), fields `credential`, `tunnel_id`, `account_id` |
+| DNS       | **not created yet** (owner action, see RUNBOOK)                                                                                                                       |
+
+Ingress is edited through the API (or Zero Trust dashboard), not a local `config.yml`:
+
+```sh
+# T = wrangler OAuth token (pnpm dlx wrangler whoami refreshes it), A = account id, ID = tunnel id
+curl -X PUT -H "Authorization: Bearer $T" -H 'content-type: application/json' \
+  https://api.cloudflare.com/client/v4/accounts/$A/cfd_tunnel/$ID/configurations \
+  -d '{"config":{"ingress":[{"hostname":"api.1baraban.com","service":"http://localhost:8787"},{"service":"http_status:404"}]}}'
+curl -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/accounts/$A/cfd_tunnel/$ID   # status, connections
 ```
-
-## Steps (owner runs them, see RUNBOOK.md)
-
-1. `cloudflared tunnel login` with the account that holds the `1baraban.com` zone.
-2. `cloudflared tunnel create 1baraban-homelab`; store the credentials JSON with the gateway (`secret_put`) before anything else.
-3. `cloudflared tunnel route dns 1baraban-homelab api.1baraban.com` (proxied CNAME).
-4. `cloudflared service install` and `systemctl enable --now cloudflared`.
 
 ## Headers the API relies on
 

@@ -14,6 +14,14 @@
 > `/` 200, `/contact/` 200, `/llms.txt` 200, favicon 200, canonical set, robots `index, follow`.
 > Helper scripts for the Pages bundle and cutover: `deploy/pages-*.mjs`.
 
+## Chat API (`api.1baraban.com`, since 2026-12-12)
+
+- **Host:** homelab CT 276 `1baraban-api` on node `pve` (192.168.31.182), IP 192.168.31.196, systemd `1baraban-api` on `127.0.0.1:8787`, `ENGINE=template`.
+- **Public path:** tunnel `1baraban-homelab` (`4a0e3ad6-b66a-44cc-a7ac-9a4cc14f8342`, account borntojesus), connector in the CT. No Cloudflare Access.
+- **Not live yet:** the proxied CNAME `api` -> `<tunnel_id>.cfargotunnel.com` and the Turnstile widget are owner actions.
+- **Deploy:** by hand from `git archive origin/main api data` (CI key not set up). Runbook, status and owner actions: `deploy/api/RUNBOOK.md`; tunnel: `deploy/api/cloudflared.md`.
+- **Monitoring:** Prometheus CT 206 job `baraban_api` (blackbox `/health` via Cloudflare).
+
 ## Legacy (Netlify, retired)
 
 - **Target:** Netlify, full static (`nuxi generate`, nitro preset `netlify_static`)

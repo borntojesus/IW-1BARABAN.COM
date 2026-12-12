@@ -12,7 +12,7 @@ Plan: `docs/research/ai-chat-plan.md` (P1 to P3). Contract and engines: `api/REA
 | runtime | Node 22.24.0 (NodeSource), pnpm 11.5.2 via corepack, user `onebaraban` |
 | code | `/opt/1baraban-api/{api,data}` = `git archive origin/main` at `924b065` (`/opt/1baraban-api/COMMIT`); no git and no secret on the CT |
 | service | `1baraban-api.service` active, `127.0.0.1:8787`, `ENGINE=template`; `1baraban-api-restart.path` enabled |
-| Turnstile | **skipped**: drop-in `/etc/systemd/system/1baraban-api.service.d/pre-turnstile.conf` sets `NODE_ENV=preturnstile`, because `server.ts` exits in production without `TURNSTILE_SECRET`. Side effect until removed: `http://localhost:1121` is also an allowed Origin. |
+| Turnstile | **on** since 2026-12-12: widget `1baraban-chat` (managed; 1baraban.com, www, localhost), site key `0x4AAAAAAGsoAiCBgfA9RNHc` in `web/nuxt.config.ts`, secret in gateway item `1baraban turnstile secret` and `/etc/1baraban-api.env`. Drop-in `pre-turnstile.conf` removed, service runs with `NODE_ENV=production`; a request without a token gets 403. |
 | tunnel | `1baraban-homelab` `4a0e3ad6-b66a-44cc-a7ac-9a4cc14f8342`, healthy, 4 connections (waw); connector `cloudflared.service` in CT 276. Details: `cloudflared.md` |
 | DNS | **none yet**: `api.1baraban.com` does not resolve (owner action a) |
 | monitoring | Prometheus CT 206 job `baraban_api` (blackbox `http_2xx` on `https://api.1baraban.com/health`, 60 s); fails until DNS exists; no alert rule yet (TODO after DNS: `probe_success{job="baraban_api"} == 0` for 5m) |

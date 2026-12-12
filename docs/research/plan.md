@@ -3,6 +3,8 @@ title: "1baraban: хомлаб і Codex brains, фазний план"
 date: 2026-12-12
 ---
 
+> Замінено планом v2: [ai-chat-plan.md](ai-chat-plan.md) (2026-12-12). Розділи про хостинг лишаються чинними.
+
 # 1baraban: хомлаб і Codex brains, фазний план
 
 Лише план. Код, DNS, Cloudflare і homelab не чіпали. Основа: [hosting-homelab.md](hosting-homelab.md) і [codex-brains.md](codex-brains.md). Усе, що там позначено «не перевірено», лишається неперевіреним і тут.

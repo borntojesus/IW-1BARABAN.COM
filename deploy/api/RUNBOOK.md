@@ -14,7 +14,7 @@ Plan: `docs/research/ai-chat-plan.md` (P1 to P3). Contract and engines: `api/REA
 | service | `1baraban-api.service` active, `127.0.0.1:8787`, `ENGINE=template`; `1baraban-api-restart.path` enabled |
 | Turnstile | **on** since 2026-12-12: widget `1baraban-chat` (managed; 1baraban.com, www, localhost), site key `0x4AAAAAAGsoAiCBgfA9RNHc` in `web/nuxt.config.ts`, secret in gateway item `1baraban turnstile secret` and `/etc/1baraban-api.env`. Drop-in `pre-turnstile.conf` removed, service runs with `NODE_ENV=production`; a request without a token gets 403. |
 | tunnel | `1baraban-homelab` `4a0e3ad6-b66a-44cc-a7ac-9a4cc14f8342`, healthy, 4 connections (waw); connector `cloudflared.service` in CT 276. Details: `cloudflared.md` |
-| DNS | **none yet**: `api.1baraban.com` does not resolve (owner action a) |
+| DNS | **on** since 2026-12-12: proxied CNAME `api.1baraban.com` -> tunnel `1baraban-homelab` (dashboard shows type Tunnel). Public `/health` ok, `/v1/chat` without a token 403, CORS allows `https://1baraban.com`. Web widget deployed to Pages prod the same day. |
 | monitoring | Prometheus CT 206 job `baraban_api` (blackbox `http_2xx` on `https://api.1baraban.com/health`, 60 s); fails until DNS exists; no alert rule yet (TODO after DNS: `probe_success{job="baraban_api"} == 0` for 5m) |
 | CI deploy | not set up (section 6): no deploy key, no runner registration yet |
 
@@ -32,9 +32,9 @@ ssh root@192.168.31.182 'pct push 276 /root/1baraban-api-deploy/api.tgz /root/ap
 
 ## Owner actions (Dmytro)
 
-a. **DNS.** In zone `1baraban.com` (account borntojesus): CNAME `api` -> `4a0e3ad6-b66a-44cc-a7ac-9a4cc14f8342.cfargotunnel.com`, **Proxied** (orange cloud). Check: `curl -s https://api.1baraban.com/health` returns `{"ok":true,...}`; the Prometheus job `baraban_api` turns green.
+a. **DNS.** Done 2026-12-12. In zone `1baraban.com` (account borntojesus): CNAME `api` -> `4a0e3ad6-b66a-44cc-a7ac-9a4cc14f8342.cfargotunnel.com`, **Proxied** (orange cloud). Check: `curl -s https://api.1baraban.com/health` returns `{"ok":true,...}`; the Prometheus job `baraban_api` turns green.
 
-b. **Turnstile.** Cloudflare dashboard, Turnstile, add widget for `1baraban.com` (+ `www.1baraban.com`), mode Managed. The site key goes to the widget unit (web). The secret key: store with the gateway first (`secret_put`, item `1baraban turnstile secret`, tag agent-secret), then on CT 276:
+b. **Turnstile.** Done 2026-12-12 (widget `1baraban-chat`). Cloudflare dashboard, Turnstile, add widget for `1baraban.com` (+ `www.1baraban.com`), mode Managed. The site key goes to the widget unit (web). The secret key: store with the gateway first (`secret_put`, item `1baraban turnstile secret`, tag agent-secret), then on CT 276:
    ```sh
    sed -i 's/^TURNSTILE_SECRET=.*/TURNSTILE_SECRET=<secret>/' /etc/1baraban-api.env
    rm /etc/systemd/system/1baraban-api.service.d/pre-turnstile.conf

@@ -34,7 +34,7 @@ useSchemaOrg([
     </ul>
 
     <h2>Hosting logs</h2>
-    <p>The site is hosted on Netlify. Like any host, Netlify processes technical data such as IP address and requested page in server logs. See the <a href="https://www.netlify.com/privacy/" rel="noopener" target="_blank">Netlify privacy policy</a>.</p>
+    <p>The site is served by Cloudflare Pages. Like any host, Cloudflare processes technical data such as IP address and requested page, and adds a country code to each request. See the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>. The concierge chat runs on our own server, reached through Cloudflare; it does not store your IP address.</p>
 
     <h2>Links to other sites</h2>
     <p>Operator and regulator sites you reach by clicking a link have their own cookies and privacy policies, which we do not control.</p>

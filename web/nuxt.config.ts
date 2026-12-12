@@ -28,14 +28,14 @@ export default defineNuxtConfig({
 
   // Chat API on the homelab (docs/research/ai-chat-plan.md). Overridable at build time:
   // NUXT_PUBLIC_CHAT_API_BASE=http://localhost:8787, NUXT_PUBLIC_TURNSTILE_SITE_KEY=...
-  // An empty Turnstile key (dev) means no widget and no token is sent.
+  // Turnstile site key is public (widget 1baraban-chat, allows localhost). Set it to "" to send no token.
   // Fleet port registry: 1baraban dev = 1121 (the chat API allows CORS from it in dev).
   devServer: { port: 1121 },
 
   runtimeConfig: {
     public: {
       chatApiBase: "https://api.1baraban.com",
-      turnstileSiteKey: "",
+      turnstileSiteKey: "0x4AAAAAAGsoAiCBgfA9RNHc",
     },
   },
 

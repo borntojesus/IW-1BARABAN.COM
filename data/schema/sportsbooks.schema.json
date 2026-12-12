@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://1baraban.com/schema/sportsbooks.schema.json",
+  "title": "Sportsbooks for the 1baraban chat",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data_version", "operators", "not_listed"],
+  "$defs": {
+    "fact": { "$ref": "fact.schema.json" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "gbLicence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regulator", "account", "licensee", "status", "general_betting_real_event", "gb_domain"],
+      "properties": {
+        "regulator": { "const": "UKGC" },
+        "account": { "$ref": "#/$defs/fact" },
+        "licensee": { "$ref": "#/$defs/fact" },
+        "status": {
+          "allOf": [
+            { "$ref": "#/$defs/fact" },
+            {
+              "properties": {
+                "value": { "enum": ["active", "surrendered", "revoked", "suspended", "lapsed", null] }
+              }
+            }
+          ]
+        },
+        "general_betting_real_event": { "$ref": "#/$defs/fact" },
+        "gb_domain": { "$ref": "#/$defs/fact" }
+      }
+    }
+  },
+  "properties": {
+    "data_version": { "type": "string" },
+    "note": { "type": "string" },
+    "operators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operator_id", "name", "aliases", "editorial_order", "go_slug", "review_slug", "licences", "apps", "sports", "payment_methods"],
+        "properties": {
+          "operator_id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 2 },
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+          "editorial_order": { "type": "integer", "minimum": 1 },
+          "go_slug": {
+            "description": "Slug of a real /go/<slug> redirect to a partner programme. null when we have no partner link.",
+            "type": ["string", "null"]
+          },
+          "review_slug": {
+            "description": "Slug of a review page /reviews/<slug> on 1baraban.com, null when none exists.",
+            "type": ["string", "null"]
+          },
+          "licences": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": { "GB": { "$ref": "#/$defs/gbLicence" } }
+          },
+          "apps": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ios", "android"],
+            "properties": {
+              "ios": { "$ref": "#/$defs/fact" },
+              "android": { "$ref": "#/$defs/fact" }
+            }
+          },
+          "sports": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "boxing": { "$ref": "#/$defs/fact" },
+              "football": { "$ref": "#/$defs/fact" },
+              "tennis": { "$ref": "#/$defs/fact" },
+              "horse_racing": { "$ref": "#/$defs/fact" },
+              "rugby": { "$ref": "#/$defs/fact" }
+            }
+          },
+          "payment_methods": { "$ref": "#/$defs/fact" }
+        }
+      }
+    },
+    "not_listed": {
+      "description": "Brands we never show in the GB chat (offshore, surrendered or unverified licence). Used to answer is_licensed questions and by the output validator.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operator_id", "name", "aliases", "reason"],
+        "properties": {
+          "operator_id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "reason": { "$ref": "#/$defs/fact" }
+        }
+      }
+    }
+  }
+}

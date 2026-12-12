@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://1baraban.com/schema/fact.schema.json",
+  "title": "Fact",
+  "description": "One checked fact. value null means not verified; the API loader drops it. Facts older than 60 days are dropped too.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["value", "source", "checked"],
+  "properties": {
+    "value": {},
+    "source": {
+      "type": ["string", "null"],
+      "pattern": "^https?://"
+    },
+    "checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "note": { "type": "string" }
+  }
+}

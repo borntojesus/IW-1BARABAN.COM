@@ -1,0 +1,286 @@
+{
+  "note": "Big events the chat recognises. Facts follow {value, source, checked}; null value = not verified and never shown. We have no odds feed, so the chat never claims a market exists for a specific event.",
+  "events": [
+    {
+      "event_id": "joshua-fury",
+      "name": "Anthony Joshua vs Tyson Fury",
+      "sport": "boxing",
+      "synonyms": [
+        "joshua vs fury",
+        "aj vs fury",
+        "fury joshua",
+        "fury v joshua",
+        "fury vs joshua",
+        "joshua v fury",
+        "battle of britain",
+        "джошуа фьюри",
+        "джошуа ф'юрі",
+        "фьюри джошуа",
+        "джошуа против фьюри",
+        "джошуа проти ф'юрі",
+        "joshua fury",
+        "aj fury",
+        "fury aj",
+        "fury vs aj",
+        "joshua v fury",
+        "ф'юрі джошуа"
+      ],
+      "date": {
+        "value": "2026-12-11",
+        "source": "https://www.aljazeera.com/sports/2026/9/24/tyson-fury-to-face-british-rival-anthony-joshua-in-cardiff-on-december-11",
+        "checked": "2026-12-12",
+        "note": "Announced 24 Sep 2026. Fight ALREADY HAPPENED: ESPN article dated 11 Dec 2026 (https://www.espn.com/boxing/story/_/id/50756246/tyson-fury-anthony-joshua-cardiff-fight-boxing) reports Joshua won by majority decision (114-114, 116-112, 116-112) and the WBA super heavyweight title. Not an upcoming event. No sourced rematch announcement found; reports on a rematch clause conflict (Hearn: no clause)."
+      },
+      "venue": {
+        "value": "Principality Stadium, Cardiff",
+        "source": "https://www.aljazeera.com/sports/2026/9/24/tyson-fury-to-face-british-rival-anthony-joshua-in-cardiff-on-december-11",
+        "checked": "2026-12-12",
+        "note": "Broadcast on Netflix. Earlier Sept 2 report of Madison Square Garden was superseded."
+      },
+      "status": {
+        "value": "completed",
+        "source": "https://www.espn.com/boxing/story/_/id/50756246/tyson-fury-anthony-joshua-cardiff-fight-boxing",
+        "checked": "2026-12-12",
+        "note": "Fight took place on 11 Dec 2026. No rematch announced as of 2026-12-12; reports on a rematch clause conflict."
+      }
+    },
+    {
+      "event_id": "cheltenham-festival-2027",
+      "name": "Cheltenham Festival 2027",
+      "sport": "horse_racing",
+      "synonyms": [
+        "cheltenham festival",
+        "cheltenham 2027",
+        "cheltenham gold cup",
+        "челтнем",
+        "челтенхэм",
+        "челтенгем",
+        "челтнем фестиваль"
+      ],
+      "date": {
+        "value": "2027-03-16",
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12",
+        "note": "Start date; festival runs Tue 16 to Fri 19 March 2027. Gold Cup day not stated on the page."
+      },
+      "venue": {
+        "value": "Cheltenham Racecourse",
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12"
+      },
+      "status": {
+        "value": "scheduled",
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12"
+      },
+      "end_date": {
+        "value": "2027-03-19",
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12"
+      }
+    },
+    {
+      "event_id": "grand-national-2027",
+      "name": "Grand National 2027 (Randox Grand National Festival)",
+      "sport": "horse_racing",
+      "synonyms": [
+        "grand national",
+        "aintree grand national",
+        "grand national 2027",
+        "гранд нешнл",
+        "гранд нэшнл",
+        "гранд нешенел"
+      ],
+      "date": {
+        "value": null,
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12",
+        "note": "Festival is Thu 8 to Sat 10 April 2027 (sourced). Race day itself not stated on the fetched page; likely the Saturday 10 April but UNVERIFIED."
+      },
+      "venue": {
+        "value": "Aintree Racecourse",
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12"
+      },
+      "status": {
+        "value": "scheduled",
+        "source": "https://www.thejockeyclub.co.uk/events-tickets/festivals",
+        "checked": "2026-12-12",
+        "note": "Festival dates confirmed."
+      }
+    },
+    {
+      "event_id": "six-nations-2027",
+      "name": "Six Nations 2027 (Men's)",
+      "sport": "rugby",
+      "synonyms": [
+        "six nations",
+        "6 nations",
+        "guinness six nations",
+        "six nations 2027",
+        "шість націй",
+        "шесть наций",
+        "шість націй 2027",
+        "чемпіонат шести націй"
+      ],
+      "date": {
+        "value": "2027-02-05",
+        "source": "https://www.skysports.com/rugby-union/news/12040/13517225/six-nations-2027-ireland-vs-england-starts-mens-tournament-with-england-vs-scotland-on-final-weekend",
+        "checked": "2026-12-12",
+        "note": "Start: Ireland v England Fri 5 Feb 2027. Final round Super Saturday 13 Mar 2027 per Rugby World/Irish Rugby (https://www.irishrugby.ie/2026/03/09/guinness-mens-six-nations-fixtures-confirmed-for-2027). Search snippets only; page not fetched."
+      },
+      "venue": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Multi-venue tournament; opener at Aviva Stadium, Dublin (from search summary)."
+      },
+      "status": {
+        "value": "scheduled",
+        "source": "https://www.irishrugby.ie/2026/03/09/guinness-mens-six-nations-fixtures-confirmed-for-2027",
+        "checked": "2026-12-12",
+        "note": "Fixtures announced 9 Mar 2026."
+      },
+      "end_date": {
+        "value": "2027-03-13",
+        "source": "https://www.irishrugby.ie/2026/03/09/guinness-mens-six-nations-fixtures-confirmed-for-2027",
+        "checked": "2026-12-12",
+        "note": "Final round; from search snippet, page not fetched."
+      }
+    },
+    {
+      "event_id": "champions-league-final-2027",
+      "name": "UEFA Champions League Final 2027",
+      "sport": "football",
+      "synonyms": [
+        "champions league final",
+        "ucl final",
+        "champions league final 2027",
+        "cl final",
+        "фінал ліги чемпіонів",
+        "финал лиги чемпионов",
+        "фінал лч",
+        "финал лч"
+      ],
+      "date": {
+        "value": "2027-06-05",
+        "source": "https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano-madrid/",
+        "checked": "2026-12-12",
+        "note": "Saturday 5 June 2027. Kick-off time not published."
+      },
+      "venue": {
+        "value": "Estadio Metropolitano, Madrid",
+        "source": "https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano-madrid/",
+        "checked": "2026-12-12",
+        "note": "Sponsored name Riyadh Air Metropolitano."
+      },
+      "status": {
+        "value": "scheduled",
+        "source": "https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano-madrid/",
+        "checked": "2026-12-12"
+      }
+    },
+    {
+      "event_id": "fa-cup-final-2027",
+      "name": "FA Cup Final 2027",
+      "sport": "football",
+      "synonyms": [
+        "fa cup final",
+        "fa cup",
+        "emirates fa cup final",
+        "fa cup final 2027",
+        "фінал кубка англії",
+        "финал кубка англии",
+        "кубок англії фінал",
+        "fa cup фінал"
+      ],
+      "date": {
+        "value": "2027-05-22",
+        "source": "https://www.thefa.com/news/2026/jun/05/round-dates",
+        "checked": "2026-12-12",
+        "note": "Saturday 22 May 2027 per The FA, taken from search result text (direct fetch returned 403). Some ticket sites list other dates; ignored."
+      },
+      "venue": {
+        "value": "Wembley Stadium, London",
+        "source": "https://www.thefa.com/news/2026/jun/05/round-dates",
+        "checked": "2026-12-12",
+        "note": "Same caveat."
+      },
+      "status": {
+        "value": "scheduled",
+        "source": "https://www.thefa.com/news/2026/jun/05/round-dates",
+        "checked": "2026-12-12"
+      }
+    },
+    {
+      "event_id": "wimbledon-2027",
+      "name": "Wimbledon 2027",
+      "sport": "tennis",
+      "synonyms": [
+        "wimbledon",
+        "the championships",
+        "wimbledon 2027",
+        "вімблдон",
+        "уимблдон",
+        "вімблдон 2027",
+        "уимблдон 2027"
+      ],
+      "date": {
+        "value": "2027-06-28",
+        "source": "https://www.lta.org.uk/fan-zone/wimbledon-championships/news/what-is-the-schedule-for-wimbledon-2027",
+        "checked": "2026-12-12",
+        "note": "Runs Mon 28 June to Sun 11 July 2027 (search result citing wimbledon.com and LTA; wimbledon.com page fetch did not show the dates)."
+      },
+      "venue": {
+        "value": "All England Lawn Tennis Club, London",
+        "source": "https://www.lta.org.uk/fan-zone/wimbledon-championships/news/what-is-the-schedule-for-wimbledon-2027",
+        "checked": "2026-12-12"
+      },
+      "status": {
+        "value": "scheduled",
+        "source": "https://www.lta.org.uk/fan-zone/wimbledon-championships/news/what-is-the-schedule-for-wimbledon-2027",
+        "checked": "2026-12-12"
+      },
+      "end_date": {
+        "value": "2027-07-11",
+        "source": "https://www.lta.org.uk/fan-zone/wimbledon-championships/news/what-is-the-schedule-for-wimbledon-2027",
+        "checked": "2026-12-12",
+        "note": "Search result text."
+      }
+    },
+    {
+      "event_id": "premier-league-2026-27",
+      "name": "Premier League 2026/27",
+      "sport": "football",
+      "synonyms": [
+        "premier league",
+        "epl",
+        "english premier league",
+        "англійська прем'єр-ліга",
+        "апл",
+        "акпл",
+        "английская премьер-лига",
+        "премьер-лига англии",
+        "апл 2026/27"
+      ],
+      "date": {
+        "value": null,
+        "source": "https://www.premierleague.com/en/news/4468487/dates-for-202627-premier-league-season-confirmed",
+        "checked": "2026-12-12",
+        "note": "Season, no single date. Opened Sat 22 Aug 2026; final day Sun 30 May 2027 (search summary of premierleague.com, Sky Sports)."
+      },
+      "venue": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "League, multiple venues."
+      },
+      "status": {
+        "value": "season",
+        "source": "https://www.premierleague.com/en/news/4468487/dates-for-202627-premier-league-season-confirmed",
+        "checked": "2026-12-12",
+        "note": "In progress."
+      }
+    }
+  ]
+}

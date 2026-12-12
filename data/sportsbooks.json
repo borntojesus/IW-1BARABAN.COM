@@ -1,0 +1,1163 @@
+{
+  "data_version": "2026-12-12.1",
+  "note": "GB sportsbooks for the chat. Every fact is {value, source, checked, note?}; value null = not verified, the API loader drops it, and drops any fact older than 60 days. go_slug is set only for a real partner /go redirect; none exists yet (see api/README.md). Offshore brands live only in not_listed and are never shown in GB.",
+  "operators": [
+    {
+      "operator_id": "bet365",
+      "name": "bet365",
+      "aliases": [
+        "bet365",
+        "bet 365"
+      ],
+      "editorial_order": 1,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "55148",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/55148",
+            "checked": "2026-12-12",
+            "note": "Only domain and trading name 'bet365' on this account. Hillside (Technology) Limited (38721) holds only a Gambling Software licence and no domains; it is the App Store/Play developer name."
+          },
+          "licensee": {
+            "value": "Hillside (UK Sports) ENC",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/55148",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/55148",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/55148",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "bet365.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/55148",
+            "checked": "2026-12-12"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/bet365-sports-betting/id519684662",
+          "source": "https://apps.apple.com/gb/app/bet365-sports-betting/id519684662",
+          "checked": "2026-12-12",
+          "note": "Fetched; app 'bet365 - Sports Betting', seller Hillside Technology Limited"
+        },
+        "android": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "not verified: Google Play page returned no content to fetch; package id from a search snippet only: https://play.google.com/store/apps/details?id=com.bet365Wrapper.Bet365_Application&hl=en&gl=GB"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=bet365+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=bet365+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=bet365+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=bet365+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": [
+          "Debit card",
+          "PayPal",
+          "Apple Pay"
+        ],
+        "source": "https://apps.apple.com/gb/app/bet365-sports-betting/id519684662",
+        "checked": "2026-12-12",
+        "note": "Named in the operator's own App Store listing as options, listing says 'a wide range of payment options'; not a full list. Operator help page blocked (403). Partial list from the operator App Store listing."
+      }
+    },
+    {
+      "operator_id": "skybet",
+      "name": "Sky Bet",
+      "aliases": [
+        "sky bet",
+        "skybet",
+        "sky betting"
+      ],
+      "editorial_order": 2,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "67370",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/67370",
+            "checked": "2026-12-12",
+            "note": "Remote licences from 6 Oct 2025 (new licensee entity). App store seller is Bonne Terre Ltd."
+          },
+          "licensee": {
+            "value": "SBG Sports Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/67370",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/67370",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/67370",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "skybet.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/67370",
+            "checked": "2026-12-12",
+            "note": "Active domains: www.skybet.com, m.skybet.com"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/sky-bet-sports-betting/id428237841",
+          "source": "https://apps.apple.com/gb/app/sky-bet-sports-betting/id428237841",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Sky Bet - Sports Betting', provider Bonne Terre Ltd"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.skybet.app.skybet&hl=en_GB&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.skybet.app.skybet&hl=en_GB&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'Sky Bet: Sports Betting App'; developer (Bonne Terre Limited) from search snippet"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=sky+bet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=sky+bet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=sky+bet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=sky+bet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help/payments page not verified (support.skybet.com article lists no methods). App Store listing names only Apple Pay."
+      }
+    },
+    {
+      "operator_id": "williamhill",
+      "name": "William Hill",
+      "aliases": [
+        "william hill",
+        "willhill"
+      ],
+      "editorial_order": 3,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39225",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39225",
+            "checked": "2026-12-12",
+            "note": "Gibraltar head office. William Hill Organization Limited (2752) holds the land-based licences."
+          },
+          "licensee": {
+            "value": "WHG (International) Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39225",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39225",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39225",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "williamhill.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39225",
+            "checked": "2026-12-12",
+            "note": "Only domain: www.williamhill.com"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/william-hill-sports-betting/id465712788",
+          "source": "https://apps.apple.com/gb/app/william-hill-sports-betting/id465712788",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'William Hill Sports Betting', seller WHG (International) Limited"
+        },
+        "android": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "not verified: Google Play page returned no content to fetch; package id from a search snippet only: https://play.google.com/store/apps/details?id=com.williamhill.sports.android&hl=en&gl=GB"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=william+hill+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=william+hill+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=william+hill+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=william+hill+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help blocked (403); App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "paddypower",
+      "name": "Paddy Power",
+      "aliases": [
+        "paddy power",
+        "paddypower"
+      ],
+      "editorial_order": 4,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39439",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12",
+            "note": "PPB Counterparty Services Limited holds the real-event licence; PPB Entertainment Limited (39426) holds bingo/casino only. Both list www.paddypower.com and www.betfair.com."
+          },
+          "licensee": {
+            "value": "PPB Counterparty Services Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "paddypower.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39439",
+            "checked": "2026-12-12",
+            "note": "Domain listed as www.paddypower.com (Active)"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/paddy-power-sports-betting/id382030091",
+          "source": "https://apps.apple.com/gb/app/paddy-power-sports-betting/id382030091",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Paddy Power Sports Betting', seller Paddy Power PLC"
+        },
+        "android": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "not verified: Google Play page returned no content to fetch; package id from a search snippet only: https://play.google.com/store/apps/details?id=com.paddypower.sportsbook.u.inhouse&hl=en&gl=GB"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=paddy+power+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=paddy+power+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=paddy+power+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=paddy+power+sports+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help not fetched; App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "betfair",
+      "name": "Betfair",
+      "aliases": [
+        "betfair",
+        "betfair sportsbook"
+      ],
+      "editorial_order": 5,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39439",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12",
+            "note": "PPB Counterparty Services Limited holds the real-event licence; PPB Entertainment Limited (39426) holds bingo/casino only. Both list www.paddypower.com and www.betfair.com."
+          },
+          "licensee": {
+            "value": "PPB Counterparty Services Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39439",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "betfair.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39439",
+            "checked": "2026-12-12",
+            "note": "Domain listed as www.betfair.com (Active)"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/betfair-sports-betting/id552024276",
+          "source": "https://apps.apple.com/gb/app/betfair-sports-betting/id552024276",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Betfair Sports Betting', provider Betfair LTD"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.betfair.sportsbook&hl=en&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.betfair.sportsbook&hl=en&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'Betfair Sports Betting'; developer Betfair LTD per search snippet. Separate Exchange app exists (com.betfair.exchange), not fetched"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betfair+sportsbook",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betfair+sportsbook",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betfair+sportsbook",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betfair+sportsbook",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help not fetched; App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "ladbrokes",
+      "name": "Ladbrokes",
+      "aliases": [
+        "ladbrokes"
+      ],
+      "editorial_order": 6,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "54743",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12",
+            "note": "LC International Limited (Gibraltar) holds the licence for Ladbrokes, Coral, Gala, bwin etc. (trading names page 54743)."
+          },
+          "licensee": {
+            "value": "LC International Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "ladbrokes.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/54743",
+            "checked": "2026-12-12"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/ladbrokes-sports-betting-app/id395505438",
+          "source": "https://apps.apple.com/gb/app/ladbrokes-sports-betting-app/id395505438",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Ladbrokes Sports Betting App', provider Entain Operations Limited"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.mobenga.ladbrokes&hl=en&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.mobenga.ladbrokes&hl=en&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'Ladbrokes Sports Betting App'; developer Ladbrokes Mobile Development per search snippet"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "Boxing not mentioned in UK App Store description; operator site blocked (403); not proof the sport is absent"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=ladbrokes+sports",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=ladbrokes+sports",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=ladbrokes+sports",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help not fetched; App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "coral",
+      "name": "Coral",
+      "aliases": [
+        "coral",
+        "gala coral"
+      ],
+      "editorial_order": 7,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "54743",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12",
+            "note": "LC International Limited (Gibraltar) holds the licence for Ladbrokes, Coral, Gala, bwin etc. (trading names page 54743)."
+          },
+          "licensee": {
+            "value": "LC International Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/54743",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "coral.co.uk",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/54743",
+            "checked": "2026-12-12"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/coral-sports-betting-online/id553287152",
+          "source": "https://apps.apple.com/gb/app/coral-sports-betting-online/id553287152",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Coral Sports Betting Online', provider Entain Operations Limited, copyright LC International Limited"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.galacoral.android&hl=en&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.galacoral.android&hl=en&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'Coral Football Sports Betting'; developer LC International Limited per search snippet"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=coral+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=coral+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=coral+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=coral+betting",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help not fetched; App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "betvictor",
+      "name": "BetVictor",
+      "aliases": [
+        "betvictor",
+        "bet victor"
+      ],
+      "editorial_order": 8,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39576",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+            "checked": "2026-12-12",
+            "note": "Gibraltar head office."
+          },
+          "licensee": {
+            "value": "BV Gaming Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39576",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "betvictor.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39576",
+            "checked": "2026-12-12",
+            "note": "Active: betvictor.com, betvictor.mobi (also white-label domains)"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/betvictor-sports-bets-casino/id564194423",
+          "source": "https://apps.apple.com/gb/app/betvictor-sports-bets-casino/id564194423",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'BetVictor Sports Bets & Casino', seller BV Gaming Limited"
+        },
+        "android": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "not verified: Google Play page returned no content to fetch; package id from a search snippet only: https://play.google.com/store/apps/details?id=com.betvictor.bettingapp.uk&hl=en&gl=GB"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "Not mentioned in UK App Store description; operator site returns only a JavaScript notice"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betvictor",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "Not mentioned in UK App Store description; operator site returns only a JavaScript notice"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betvictor",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator site not readable; App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "unibet",
+      "name": "Unibet",
+      "aliases": [
+        "unibet"
+      ],
+      "editorial_order": 9,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "45322",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/45322",
+            "checked": "2026-12-12",
+            "note": "Licence from 12 Jul 2016. Head office listed as Kindred London Ltd. App seller is Kindred (London) Limited."
+          },
+          "licensee": {
+            "value": "Platinum Gaming Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/45322",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/45322",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/45322",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "unibet.co.uk",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/45322",
+            "checked": "2026-12-12",
+            "note": "Active: www.unibet.co.uk, touch.unibt.co.uk (plus 32red.com; bingo.com white label)"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/unibet-live-sports-betting/id463335337",
+          "source": "https://apps.apple.com/gb/app/unibet-live-sports-betting/id463335337",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Unibet - Live Sports Betting', seller Kindred (London) Limited"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.unibet.unibetpro&hl=en_GB&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.unibet.unibetpro&hl=en_GB&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'Unibet - Sports Betting & Odds'; developer Kindred (London) Limited per search snippet"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=unibet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=unibet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=unibet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=unibet",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator site unreachable (connection refused); App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "888sport",
+      "name": "888sport",
+      "aliases": [
+        "888sport",
+        "888 sport"
+      ],
+      "editorial_order": 10,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39028",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39028",
+            "checked": "2026-12-12"
+          },
+          "licensee": {
+            "value": "888 UK Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39028",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39028",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39028",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "888sport.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39028",
+            "checked": "2026-12-12",
+            "note": "Active domains incl. 888sport.com, casino-www.888sport.com (16 active total)"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/888-sport-live-sports-betting/id1222483597",
+          "source": "https://apps.apple.com/gb/app/888-sport-live-sports-betting/id1222483597",
+          "checked": "2026-12-12",
+          "note": "Fetched; '888 Sport: Live Sports Betting', provider 888 UK Limited"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.rl888sport.rl&hl=en&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.rl888sport.rl&hl=en&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title '888 Sport: Live Sports Betting'; developer 888 UK Limited per search snippet"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://www.888sport.com/boxing/",
+          "checked": "2026-12-12",
+          "note": "Operator page fetched, heading 'Boxing Betting & Odds Online'"
+        },
+        "football": {
+          "value": true,
+          "source": "https://www.888sport.com/football/",
+          "checked": "2026-12-12",
+          "note": "Operator page fetched, heading 'Football Betting at 888sport'"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://www.888sport.com/tennis/",
+          "checked": "2026-12-12",
+          "note": "Operator page fetched, heading 'Tennis Betting & Odds Online'"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://www.888sport.com/horse-racing/",
+          "checked": "2026-12-12",
+          "note": "Operator page fetched, heading 'Horse Racing Betting & Odds Online'"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator payments pages 404; App Store listing names no methods."
+      }
+    },
+    {
+      "operator_id": "betway",
+      "name": "Betway",
+      "aliases": [
+        "betway",
+        "bet way"
+      ],
+      "editorial_order": 11,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39372",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39372",
+            "checked": "2026-12-12",
+            "note": "Malta head office."
+          },
+          "licensee": {
+            "value": "Betway Limited",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39372",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39372",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39372",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "betway.com",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39372",
+            "checked": "2026-12-12",
+            "note": "Active: betway.com, sports.betway.com, inplay.betway.com, casino.betway.com and others"
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/betway-sports-betting-live/id538775096",
+          "source": "https://apps.apple.com/gb/app/betway-sports-betting-live/id538775096",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'Betway Sports Betting - Live', seller Digital Outsource International Limited (not Betway Limited)"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.betway.sports&hl=en&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.betway.sports&hl=en&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'Betway - Sports Betting'; developer not shown in fetch"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betway",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "football": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betway",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betway",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://itunes.apple.com/search?country=gb&entity=software&limit=4&term=betway",
+          "checked": "2026-12-12",
+          "note": "From operator's UK App Store description (iTunes search API result), operator site blocked fetch"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator help blocked (403). App Store promo terms mention 'Debit Card deposits only (exclusions apply)', not a method list."
+      }
+    },
+    {
+      "operator_id": "leovegas",
+      "name": "BetMGM UK (LeoVegas)",
+      "aliases": [
+        "leovegas",
+        "leo vegas",
+        "betmgm uk",
+        "betmgm"
+      ],
+      "editorial_order": 12,
+      "go_slug": null,
+      "review_slug": null,
+      "licences": {
+        "GB": {
+          "regulator": "UKGC",
+          "account": {
+            "value": "39198",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+            "checked": "2026-12-12",
+            "note": "Real-event betting licence from 29 Apr 2016. Malta head office."
+          },
+          "licensee": {
+            "value": "LeoVegas Gaming PLC",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+            "checked": "2026-12-12"
+          },
+          "status": {
+            "value": "active",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+            "checked": "2026-12-12",
+            "note": "Remote licence(s) shown Active, end date Current"
+          },
+          "general_betting_real_event": {
+            "value": true,
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39198",
+            "checked": "2026-12-12",
+            "note": "General betting standard - real event, remote, Active"
+          },
+          "gb_domain": {
+            "value": "leovegas.co.uk",
+            "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/domain-names/39198",
+            "checked": "2026-12-12",
+            "note": "Active: leovegas.co.uk, betmgm.co.uk, betuk.com, 21.co.uk, pinkcasino.co.uk, slotboss.co.uk. UK sportsbook runs under betmgm.co.uk / betuk.com."
+          }
+        }
+      },
+      "apps": {
+        "ios": {
+          "value": "https://apps.apple.com/gb/app/betmgm-online-casino-sports/id6446248500",
+          "source": "https://apps.apple.com/gb/app/betmgm-online-casino-sports/id6446248500",
+          "checked": "2026-12-12",
+          "note": "Fetched; 'BetMGM Online Casino & Sports', seller LeoVegas Gaming p.l.c. The 'LeoVegas UK Online Casino' iOS app (id1528595559) is casino only"
+        },
+        "android": {
+          "value": "https://play.google.com/store/apps/details?id=com.betmgm&hl=en_GB&gl=GB",
+          "source": "https://play.google.com/store/apps/details?id=com.betmgm&hl=en_GB&gl=GB",
+          "checked": "2026-12-12",
+          "note": "Fetch confirmed title 'BetMGM Online Casino & Sports'; operator LeoVegas Gaming PLC per search snippet"
+        }
+      },
+      "sports": {
+        "boxing": {
+          "value": null,
+          "source": null,
+          "checked": "2026-12-12",
+          "note": "Not listed in BetMGM UK App Store description"
+        },
+        "football": {
+          "value": true,
+          "source": "https://apps.apple.com/gb/app/betmgm-online-casino-sports/id6446248500",
+          "checked": "2026-12-12",
+          "note": "Fetched App Store page: Football incl. Premier League"
+        },
+        "tennis": {
+          "value": true,
+          "source": "https://apps.apple.com/gb/app/betmgm-online-casino-sports/id6446248500",
+          "checked": "2026-12-12",
+          "note": "Fetched App Store page: Tennis incl. Wimbledon"
+        },
+        "horse_racing": {
+          "value": true,
+          "source": "https://apps.apple.com/gb/app/betmgm-online-casino-sports/id6446248500",
+          "checked": "2026-12-12",
+          "note": "Fetched App Store page: Horse racing incl. Cheltenham Festival"
+        }
+      },
+      "payment_methods": {
+        "value": null,
+        "source": null,
+        "checked": "2026-12-12",
+        "note": "Operator site blocked (403). App Store listing names only 'Pay by Bank'."
+      }
+    }
+  ],
+  "not_listed": [
+    {
+      "operator_id": "mr-green",
+      "name": "Mr Green",
+      "aliases": [
+        "mr green",
+        "mrgreen",
+        "mr. green"
+      ],
+      "reason": {
+        "value": "UKGC licence surrendered on 28 Oct 2024 (account 39264, Mr Green Limited)",
+        "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39264",
+        "checked": "2026-12-12"
+      }
+    },
+    {
+      "operator_id": "stake",
+      "name": "Stake",
+      "aliases": [
+        "stake.com",
+        "stake casino",
+        "stake sportsbook",
+        "stake licensed",
+        "stake legit",
+        "stake safe",
+        "is stake"
+      ],
+      "reason": {
+        "value": "Curacao licence only, no UKGC licence, not available to players in Great Britain",
+        "source": "https://www.gamblingcommission.gov.uk/public-register",
+        "checked": "2026-11-07",
+        "note": "From docs/sources/offshore.json research."
+      }
+    },
+    {
+      "operator_id": "bcgame",
+      "name": "BC.Game",
+      "aliases": [
+        "bc.game",
+        "bc game",
+        "bcgame"
+      ],
+      "reason": {
+        "value": "Curacao licence only, no UKGC licence, not available to players in Great Britain",
+        "source": "https://www.gamblingcommission.gov.uk/public-register",
+        "checked": "2026-11-07",
+        "note": "From docs/sources/offshore.json research."
+      }
+    },
+    {
+      "operator_id": "bitstarz",
+      "name": "BitStarz",
+      "aliases": [
+        "bitstarz",
+        "bit starz"
+      ],
+      "reason": {
+        "value": "Curacao licence only, no UKGC licence, not available to players in Great Britain",
+        "source": "https://www.gamblingcommission.gov.uk/public-register",
+        "checked": "2026-11-07",
+        "note": "From docs/sources/offshore.json research."
+      }
+    }
+  ]
+}

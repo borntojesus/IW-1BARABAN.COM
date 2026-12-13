@@ -101,6 +101,8 @@ export default defineNuxtConfig({
 
   site: {
     url: "https://1baraban.com",
+    // Pages serves /about/ and 308s /about: sitemap and canonical must match.
+    trailingSlash: true,
     name: "1baraban",
     description:
       "Independent information on UK licensed casinos and sportsbooks. Licences checked on the UK Gambling Commission register, every fact with its source and date.",

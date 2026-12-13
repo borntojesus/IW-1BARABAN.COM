@@ -35,7 +35,7 @@ const faq = [
   },
   {
     q: 'Do you give betting tips or predictions?',
-    a: 'No. We do not say who will win, which odds are good or how to stake. We only help you find a licensed operator and its terms.',
+    a: 'No. We do not say who will win, which odds are good or how much to bet. We only help you find a licensed operator and its terms.',
   },
   {
     q: 'Which operators can the chat suggest?',

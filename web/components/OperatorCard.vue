@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { activeLicenses, noOutboundNotice, type Operator } from '~/data/operators'
-import { Gift, ArrowRight, Coins } from 'lucide-vue-next'
+import { activeLicenses, noOutboundNotice, bonusFallbackNotice, type Operator } from '~/data/operators'
+import { Gift, ArrowRight } from 'lucide-vue-next'
 
 type Props = {
   operator: Operator
@@ -40,13 +40,12 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
           :tier="primaryLicense.tier"
           :linked="false"
         />
-        <span v-if="operator.cryptoSupported" class="meta-chip mono"><Coins :size="14" aria-hidden="true" />crypto</span>
       </div>
 
-      <div v-if="primaryBonus && variant !== 'compact'" class="op-bonus">
+      <div v-if="variant !== 'compact' && operator.affiliateUrl" class="op-bonus">
         <Gift class="bonus-icon" :size="20" aria-hidden="true" />
-        <span class="bonus-label mono">welcome bonus</span>
-        <span class="bonus-headline">{{ primaryBonus.headline }}</span>
+        <span class="bonus-label mono">offers</span>
+        <span class="bonus-headline">{{ primaryBonus ? `${primaryBonus.headline} (checked ${primaryBonus.checked}). 18+, T&Cs apply.` : bonusFallbackNotice }}</span>
       </div>
     </NuxtLink>
 
@@ -129,15 +128,6 @@ const initials = computed(() => props.operator.name.slice(0, 2).toUpperCase())
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.op-score {
-  display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  line-height: 1;
-}
-.op-score-num { font-size: 28px; letter-spacing: -0.02em; }
-.op-score-denom { font-size: 12px; color: var(--text-tertiary); margin-left: 2px; }
 .op-tldr {
   font-size: 14px;
   color: var(--text-secondary);

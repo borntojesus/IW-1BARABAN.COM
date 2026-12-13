@@ -1,14 +1,15 @@
 # 1baraban: Online Gambling Reviews
 
-> Independent affiliate publisher reviewing online casinos, sportsbooks, poker
-> rooms, and slot games. Every review on 1baraban is based on first-hand
-> account testing including deposits, gameplay, and withdrawals. We disclose
-> affiliate relationships and do not accept payment for ranking position.
-> Founded 2026. Licenses verified against the UKGC, MGA, and other tier-1 regulators.
+> Independent affiliate publisher with information on online casinos and
+> sportsbooks for readers in Great Britain. We check each operator's licence on
+> the UK Gambling Commission public register, read terms on the operator's own
+> site, and show every fact with its source and the date we checked it. We do
+> not score operators, do not test deposits or withdrawals, and lists are
+> alphabetical. We disclose affiliate relationships. Founded 2026.
 
 ## About
 - [About 1baraban](https://1baraban.com/about): who we are, ownership, funding model
-- [Methodology](https://1baraban.com/methodology): how we test, rate, and update reviews
+- [Methodology](https://1baraban.com/methodology): how we check operators and where each fact comes from
 - [Affiliate disclosure](https://1baraban.com/affiliate-disclosure): how we make money
 - [Responsible gambling](https://1baraban.com/responsible-gambling): help & resources
 - [Privacy](https://1baraban.com/privacy): what data the site collects

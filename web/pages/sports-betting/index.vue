@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { operatorsByVertical, activeLicenses } from '~/data/operators'
 
+// Alphabetical, no scores, no paid placement.
 const operators = operatorsByVertical('sportsbook')
-const tier1Count = operators.filter(o => activeLicenses(o).some(l => l.tier === 'tier1')).length
+const licensedCount = operators.filter(o => activeLicenses(o).some(l => l.authority === 'UK Gambling Commission')).length
+const lastChecked = operators.map(o => o.lastVerified).sort().at(-1) ?? 'n/a'
 
 useSeoMeta({
-  title: 'Best sportsbooks · independent reviews',
-  description: 'Sportsbook reviews. Pre-match and live odds, bet builder, cash-out, plus license verification and payout testing.',
+  title: 'Sportsbooks with a UK licence · independent reviews',
+  description: 'Sportsbook reviews. Betting licences checked on the UK Gambling Commission register, facts shown with source and date.',
   ogTitle: 'Sportsbook reviews · 1baraban',
-  ogDescription: `${operators.length} sportsbooks reviewed. ${tier1Count} tier-1 licensed. Methodology v2.4.`,
+  ogDescription: `${operators.length} reviewed. ${licensedCount} with an active UK Gambling Commission licence.`,
 })
 
 useSchemaOrg([
@@ -27,15 +29,15 @@ useSchemaOrg([
 <template>
   <VerticalHub
     vertical="sportsbook"
-    title="Sportsbooks, scored on what wins."
-    tagline="Pre-match depth, live latency, bet builder logic, cash-out fairness: sportsbook reviews that go beyond the welcome bonus."
-    intro="A sportsbook isn't just an odds feed. We test live latency, bet builder pricing, cash-out logic, and how each operator handles disputes when a market is suspended mid-event. Tier-1 licensing matters more in sports than crypto chains do, and we say so. Every operator on this page has been verified against their regulator's register and tested with real placed bets."
+    title="Sportsbooks, checked at the source."
+    tagline="Bookmakers with a UK Gambling Commission betting licence, checked on the public register."
+    intro="Every operator on this page was checked on the UK Gambling Commission public register for a betting licence, with the licence number and the date we checked it. Other facts come from the operator's own pages and are shown with their source and date. We do not give scores. The list is alphabetical, and operators cannot pay for a place in it."
     :operators="operators"
     :facts="[
       { label: 'operators reviewed', value: String(operators.length) },
-      { label: 'tier-1 licensed', value: String(tier1Count) },
-      { label: 'methodology', value: 'v2.4' },
-      { label: 'last updated', value: '2026-04-30' },
+      { label: 'active UKGC licence', value: String(licensedCount) },
+      { label: 'methodology', value: 'v3' },
+      { label: 'last checked', value: lastChecked },
     ]"
   />
 </template>

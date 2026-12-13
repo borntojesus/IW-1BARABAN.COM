@@ -145,10 +145,9 @@ useSchemaOrg([
         <p>
           1baraban earns money when people gamble. We are aware of that
           tension. We refuse to write content that pressures readers toward
-          deposits, ranks operators by aggression of bonus offers, or downplays
-          risk. The Trust Index materially upweights operators that take
-          responsible-gambling tooling seriously. We don&rsquo;t consider that
-          a marketing position. We consider it a baseline.
+          deposits, ranks operators by the size of their bonus offers, or downplays
+          risk. We only list operators licensed by the UK Gambling Commission,
+          which requires the safer gambling tools described above.
         </p>
         <p>
           18+ only. Gambling can be addictive. If you need help, the resources

@@ -1,62 +1,43 @@
 <script setup lang="ts">
-const pillars = [
+const steps = [
   {
-    label: 'License & Safety',
-    weight: 30,
-    summary: 'Regulator tier, licence verifiability, complaint-handling track record, fund segregation.',
-    detail: 'We treat licensing as a floor, not a feature. Tier-1 regulators (UKGC, MGA, Spelinspektionen, KSA, Gibraltar) score materially higher than offshore licences (Curaçao, Anjouan), because tier-1 jurisdictions impose meaningful complaint-handling, segregation-of-funds, and self-exclusion requirements. We verify every licence number against the regulator\'s public register at review time and re-verify quarterly. Sanctions and licence suspensions are checked in the regulator\'s news feed.',
+    label: 'Licence check',
+    summary: 'We look up every operator on the UK Gambling Commission public register.',
+    detail: 'We record the licence number, the licence holder, the licensed activities, the status (active or surrendered) and the date we checked. Each review links to the register entry so you can check it yourself. Operators without a UK Gambling Commission licence are not listed as available in Great Britain, and we do not link to them.',
   },
   {
-    label: 'Banking & Payouts',
-    weight: 20,
-    summary: 'Real withdrawal speed, fees, deposit/withdrawal method coverage, KYC friction.',
-    detail: 'Marketing pages claim "instant withdrawals." Reality is messier. We test withdrawal speed with real account placements, recording the time from request to settled funds, separately for crypto and fiat rails. We also score fees (some operators quietly take 1-2% on withdrawals), KYC threshold (full KYC at signup vs. soft KYC triggered at €5k volume materially affects the player experience), and method coverage.',
+    label: 'Terms at the source',
+    summary: 'We read offers and terms on the operator\'s own site, not on other review sites.',
+    detail: 'If we cannot open and read the terms at the source, we do not publish the figure. Offers are shown only with the link to the terms and the date we read them. Since 19 January 2026 the UK Gambling Commission limits how many times a bonus must be played through to 10, so we do not show older offers.',
   },
   {
-    label: 'Bonuses (true value)',
-    weight: 15,
-    summary: 'Welcome offer expected value after wagering, max-bet rules, eligible-game restrictions.',
-    detail: 'Headline bonus numbers are misleading. A "200% up to €2,000" bonus with 50× wagering is mathematically negative-EV at typical 96% slot RTP. We score bonuses on expected value after wagering, accounting for wagering multiplier, max-bet during clearing, eligible-game RTP weighting, and expiry. We publish the math.',
+    label: 'Source and date for every fact',
+    summary: 'Every fact on a review carries the page it came from and the date we read it.',
+    detail: 'That includes regulatory fines, which we take from the Gambling Commission\'s own news pages. If a fact has no source, it is not on the page. We do not open accounts, make deposits or time withdrawals, so we do not publish payout speeds or other test results.',
   },
   {
-    label: 'Player Experience',
-    weight: 15,
-    summary: 'UX quality, mobile, performance, account features, game library depth.',
-    detail: 'A site that loses your session mid-spin loses points. We score load performance (Core Web Vitals on a mid-range phone over 4G), mobile UX, account-management depth (limit-setting, session timers, transaction history clarity), and game library depth weighted by provider quality, not raw count.',
-  },
-  {
-    label: 'Support',
-    weight: 10,
-    summary: 'Live chat availability, response time, dispute escalation paths.',
-    detail: 'We initiate at least three support contacts per review across off-peak hours. We score availability (24/7 vs. business hours), response time and, critically, quality of escalation. An operator that auto-replies "your dispute is under review" for 14 days scores worse than one that gives a real human in 90 seconds, even if both eventually resolve.',
-  },
-  {
-    label: 'Complaints',
-    weight: 10,
-    summary: 'Volume, severity, and resolution rate of public complaints across forums and ADR bodies.',
-    detail: 'We aggregate public complaint data from regulator ADR (alternative dispute resolution) bodies, AskGamblers, Trustpilot (filtered for verified reviews), and Reddit. We score volume normalised by operator size, severity (a single confiscation case weighs more than 50 "withdrawal was slow" reports), and resolution rate (did the operator engage and resolve, or stonewall?). The (n=) count next to each operator\'s Complaints score is the sample size.',
+    label: 'No scores, no paid order',
+    summary: 'We do not give operators a score. Lists are alphabetical.',
+    detail: 'Operators cannot pay to appear, to move up or to change what we write. Some outbound links are affiliate links and we may be paid when you join through them. That does not decide which operators we list or their order.',
   },
 ] as const
 
 const changelog = [
-  { version: 'v2.4', date: '2026-04-01', changes: 'Increased Banking & Payouts from 18% → 20%, reduced License & Safety from 32% → 30% to reflect post-2025 banking-rail volatility.' },
-  { version: 'v2.3', date: '2026-01-15', changes: 'Added max-bet-during-bonus-clearing as a sub-factor under Bonuses. Documented per-vertical weight overrides.' },
-  { version: 'v2.2', date: '2025-10-01', changes: 'Switched complaint-volume normalisation from raw count to count-per-month-per-1k-monthly-active-users.' },
-  { version: 'v2.1', date: '2025-07-01', changes: 'Initial public methodology release.' },
+  { version: 'v3', date: '2026-12-13', changes: 'Removed the 0 to 10 score and the unverified bonus figures. Earlier versions of this page described payout tests and a scoring formula that we did not actually run. Every listed fact now shows its source and the date we checked it.' },
 ] as const
 
 useSeoMeta({
-  title: 'Trust Index methodology v2.4',
-  description: 'How 1baraban scores online gambling operators. Six pillars, public weights, quarterly re-verification, full transparency on the rating process.',
-  ogTitle: '1baraban Trust Index methodology v2.4',
-  ogDescription: 'Public, weighted, quarterly re-verified. The full scoring rubric.',
+  title: 'How we check operators',
+  description: 'How 1baraban checks gambling operators: UK Gambling Commission register, terms read at the source, a source and date for every fact, no scores and no paid order.',
+  ogTitle: 'How 1baraban checks operators',
+  ogDescription: 'Licence on the UK Gambling Commission register, terms at the source, a source and date for every fact.',
   ogType: 'article',
 })
 
 useSchemaOrg([
   defineWebPage({
-    name: 'Trust Index methodology v2.4',
-    description: 'Public scoring rubric for online gambling operator reviews.',
+    name: 'How we check operators',
+    description: 'How 1baraban checks gambling operators before listing them.',
   }),
 ])
 </script>
@@ -65,45 +46,37 @@ useSchemaOrg([
   <article class="meth">
     <section class="meth-hero hero-gradient">
       <div class="container-narrow meth-hero-inner">
-        <p class="meth-eyebrow mono">methodology · v2.4</p>
-        <h1 class="meth-title">How we score operators.</h1>
+        <p class="meth-eyebrow mono">methodology · v3</p>
+        <h1 class="meth-title">How we check operators.</h1>
         <p class="meth-tagline">
-          Six pillars. Public weights. Quarterly re-verification. Operators
-          can&rsquo;t pay to move up, and we publish the math.
+          Licence on the public register. Terms read at the source. A source and
+          a date for every fact. No scores and no paid order.
         </p>
       </div>
     </section>
 
     <section class="container-narrow meth-body">
       <section class="meth-section">
-        <h2 class="meth-h2">The Trust Index, in plain English</h2>
+        <h2 class="meth-h2">What we do</h2>
         <p>
-          Every operator on 1baraban is scored on a 0 to 10 Trust Index. The score
-          is a weighted average of six pillars, each scored independently
-          on the same 0 to 10 scale. The pillars and their weights are below: they
-          are public, they are versioned, and they are the same rubric we apply
-          internally before we ever publish a review.
+          1baraban lists gambling operators for readers in Great Britain. We do
+          not rate them. We check a small set of facts and show where each fact
+          came from, so you can check it yourself.
         </p>
         <p>
-          We don&rsquo;t accept payment for placement. We do accept affiliate revenue
-          when readers click through to operators we&rsquo;ve already rated. This is
-          disclosed on every page and explained in our
+          We may earn a commission when readers join an operator through our
+          links. This is explained in our
           <NuxtLink to="/affiliate-disclosure">affiliate disclosure</NuxtLink>.
         </p>
       </section>
 
-      <section class="meth-section" id="pillars">
-        <h2 class="meth-h2">The six pillars</h2>
-        <p class="meth-pillars-intro">
-          Vertical-specific overrides apply (poker downweights "Bonuses",
-          sportsbooks reweight "Player Experience" toward odds quality). The
-          base weighting below is what runs by default.
-        </p>
+      <section class="meth-section" id="steps">
+        <h2 class="meth-h2">The four steps</h2>
         <div class="meth-pillars">
-          <article v-for="p in pillars" :key="p.label" class="meth-pillar">
+          <article v-for="(p, i) in steps" :key="p.label" class="meth-pillar">
             <header class="meth-pillar-head">
               <h3 class="meth-pillar-name">{{ p.label }}</h3>
-              <span class="meth-pillar-weight mono">{{ p.weight }}%</span>
+              <span class="meth-pillar-weight mono">{{ String(i + 1).padStart(2, '0') }}</span>
             </header>
             <p class="meth-pillar-summary">{{ p.summary }}</p>
             <p class="meth-pillar-detail">{{ p.detail }}</p>
@@ -111,67 +84,27 @@ useSchemaOrg([
         </div>
       </section>
 
-      <section class="meth-section" id="bands">
-        <h2 class="meth-h2">Score bands</h2>
-        <p>The Trust Index is a continuous 0 to 10 score, but for quick comparison the bands below correspond to the colours you&rsquo;ll see on operator cards and gauges.</p>
-        <table class="meth-table">
-          <thead>
-            <tr>
-              <th>Score</th>
-              <th>Band</th>
-              <th>What it means</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mono">9.0 to 10</td>
-              <td><span class="band band-gold">Exceptional</span></td>
-              <td>Tier-1 license, fast verified payouts, low complaint volume, premium UX. Reserved for operators that materially outperform peers across every pillar.</td>
-            </tr>
-            <tr>
-              <td class="mono">7.5 to 8.9</td>
-              <td><span class="band band-good">Recommended</span></td>
-              <td>Solid licensing, no significant red flags, competitive offer. The bulk of well-run operators.</td>
-            </tr>
-            <tr>
-              <td class="mono">6.0 to 7.4</td>
-              <td><span class="band band-mid">Cautious</span></td>
-              <td>Functional but with material flaws: slow payouts, weak licensing, complaint volume. Read the review before signing up.</td>
-            </tr>
-            <tr>
-              <td class="mono">4.0 to 5.9</td>
-              <td><span class="band band-warn">Avoid</span></td>
-              <td>Multiple serious issues. We don&rsquo;t recommend depositing.</td>
-            </tr>
-            <tr>
-              <td class="mono">0 to 3.9</td>
-              <td><span class="band band-bad">Blacklisted</span></td>
-              <td>Confirmed predatory practices, unresolved fund-confiscation reports, or licence suspension. Never deposit.</td>
-            </tr>
-          </tbody>
-        </table>
+      <section class="meth-section" id="what-we-do-not-do">
+        <h2 class="meth-h2">What we do not do</h2>
+        <p>
+          We do not open player accounts, deposit money, place bets or request
+          withdrawals. We do not measure payout speed or test customer support.
+          If a page on this site ever said otherwise, it was wrong, and we have
+          removed it.
+        </p>
       </section>
 
       <section class="meth-section" id="re-verification">
-        <h2 class="meth-h2">Re-verification cadence</h2>
+        <h2 class="meth-h2">When we re-check</h2>
         <p>
-          Operator scores are not static. We re-verify every operator on a
-          quarterly cadence: license status against the regulator&rsquo;s register,
-          fresh withdrawal-speed test, fresh complaint scrape, and a
-          re-walkthrough of UX changes. The "Verified" date on every review
-          card and gauge is when this last happened. The "Next review due"
-          date is our commitment.
-        </p>
-        <p>
-          When an operator&rsquo;s score changes by more than 0.5 between reviews,
-          we publish a changelog entry on the operator page explaining what
-          changed and why.
+          Each review shows the date its facts were last checked. We re-check the
+          licence on the register before we change a review, and we fix a fact as
+          soon as we learn it is out of date.
         </p>
       </section>
 
       <section class="meth-section" id="changelog">
         <h2 class="meth-h2">Methodology changelog</h2>
-        <p>The methodology itself evolves. Significant changes are logged here.</p>
         <ul class="meth-changelog">
           <li v-for="entry in changelog" :key="entry.version">
             <p class="meth-changelog-head">
@@ -184,19 +117,12 @@ useSchemaOrg([
       </section>
 
       <section class="meth-section" id="conflicts">
-        <h2 class="meth-h2">Conflicts of interest</h2>
+        <h2 class="meth-h2">Corrections</h2>
         <p>
-          Reviewers do not hold financial positions in the operators they review.
-          Affiliate income is paid at the publisher level, never to individual
-          reviewers, and never tied to a specific operator&rsquo;s performance in
-          ranking. Reviewers receive bylines and credentials so readers can
-          assess their background directly.
-        </p>
-        <p>
-          Disagree with a score? Email
+          Found a fact that is wrong or out of date? Email
           <a href="mailto:editorial@1baraban.com">editorial@1baraban.com</a>
-          with the operator, the pillar, and your evidence. We re-open reviews
-          when readers surface verifiable new information.
+          with the operator, the fact and your source. We check it and fix the
+          review.
         </p>
       </section>
     </section>

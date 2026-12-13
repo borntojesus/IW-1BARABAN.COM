@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { operatorsByVertical, activeLicenses } from '~/data/operators'
 
+// Alphabetical, no scores, no paid placement.
 const operators = operatorsByVertical('casino')
-const tier1Count = operators.filter(o => activeLicenses(o).some(l => l.tier === 'tier1')).length
+const licensedCount = operators.filter(o => activeLicenses(o).some(l => l.authority === 'UK Gambling Commission')).length
+const lastChecked = operators.map(o => o.lastVerified).sort().at(-1) ?? 'n/a'
 
 useSeoMeta({
-  title: 'Best online casinos · independent reviews',
-  description: 'Online casino reviews. Verified licenses, honest bonus math. EU and global. Methodology v2.4.',
+  title: 'Online casinos with a UK licence · independent reviews',
+  description: 'Online casino reviews. Every licence checked on the UK Gambling Commission register, every fact with its source and date.',
   ogTitle: 'Online casino reviews · 1baraban',
-  ogDescription: `${operators.length} casinos reviewed. ${tier1Count} tier-1 licensed.`,
+  ogDescription: `${operators.length} reviewed. ${licensedCount} with an active UK Gambling Commission licence.`,
 })
 
 useSchemaOrg([
@@ -27,14 +29,15 @@ useSchemaOrg([
 <template>
   <VerticalHub
     vertical="casino"
-    title="Online casinos, ranked honestly."
-    tagline="From crypto-native challengers to MGA-licensed legacy brands, scored on what actually matters: license tier, banking speed, bonus value, and complaint volume."
-    intro="We review online casinos against a published 6-pillar methodology. Every operator on this page has been verified against their licensing register, tested for withdrawal speed, and analysed for bonus terms (real wagering math, not headline numbers). Ratings update quarterly. Operators don't pay to appear here, and they can't pay to move up, affiliate relationships are disclosed on every review."
+    title="Online casinos, checked at the source."
+    tagline="Casinos with a UK Gambling Commission licence. We check the licence on the public register and read the terms on the operator's own site."
+    intro="Every operator on this page was checked on the UK Gambling Commission public register, with the licence number and the date we checked it. Other facts come from the operator's own pages and are shown with their source and date. We do not give scores. The list is alphabetical, and operators cannot pay for a place in it. Some links are affiliate links, see our disclosure."
     :operators="operators"
     :facts="[
       { label: 'operators reviewed', value: String(operators.length) },
-      { label: 'tier-1 licensed', value: String(tier1Count) },
-      { label: 'methodology', value: 'v2.4' },
+      { label: 'active UKGC licence', value: String(licensedCount) },
+      { label: 'methodology', value: 'v3' },
+      { label: 'last checked', value: lastChecked },
     ]"
   />
 </template>

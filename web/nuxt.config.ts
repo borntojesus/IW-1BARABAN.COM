@@ -103,7 +103,7 @@ export default defineNuxtConfig({
     url: "https://1baraban.com",
     name: "1baraban",
     description:
-      "Independent iGaming review platform for casinos, sportsbooks, poker and slots. Public methodology, AI concierge.",
+      "Independent information on UK licensed casinos and sportsbooks. Licences checked on the UK Gambling Commission register, every fact with its source and date.",
     defaultLocale: "en",
   },
 
@@ -124,7 +124,7 @@ export default defineNuxtConfig({
       crawlLinks: true,
       // /go/* are Netlify 302 redirects written into dist/_redirects, not pages
       ignore: ["/go/"],
-      routes: ["/compare", "/authors/anna-k", "/authors/marek-s"],
+      routes: ["/compare"],
     },
   },
 
@@ -187,7 +187,6 @@ export default defineNuxtConfig({
     "/responsible-gambling": { prerender: true },
     "/contact": { prerender: true },
     "/compare": { prerender: true },
-    "/authors/**": { prerender: true },
     "/online-casinos/**": { isr: 600 },
     "/sports-betting/**": { isr: 600 },
     "/poker/**": { isr: 600 },

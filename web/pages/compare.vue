@@ -1,17 +1,22 @@
 <script setup lang="ts">
-import { mockOperators, activeLicenses } from '~/data/operators'
-import { Building2, BadgeCheck, Wallet, Coins, Gift } from 'lucide-vue-next'
+import { mockOperators, sortOperators } from '~/data/operators'
+import { Building2, BadgeCheck, Hash, CalendarCheck, Gift } from 'lucide-vue-next'
 
-// Editorial (data) order, no numeric ranking.
-const operators = [...mockOperators]
+// Alphabetical, no numeric ranking and no paid placement.
+const operators = sortOperators(mockOperators)
 
-const topLicense = (o: (typeof operators)[number]) => activeLicenses(o)[0]?.authority ?? 'n/a'
-const bonus = (o: (typeof operators)[number]) => o.bonuses[0]?.headline ?? 'No welcome bonus'
+const ukLicence = (o: (typeof operators)[number]) =>
+  o.licenses.find(l => l.authority === 'UK Gambling Commission')
+const licenceStatus = (o: (typeof operators)[number]) => {
+  const l = ukLicence(o)
+  if (!l) return 'none'
+  return l.status === 'surrendered' ? 'surrendered' : 'active'
+}
 
 useSeoMeta({
-  title: 'Compare online casinos side by side',
+  title: 'Compare operators side by side',
   description:
-    'Licence, minimum deposit, crypto support and welcome bonus for every operator we review, in one table.',
+    'UK Gambling Commission licence number, status and check date for every operator we review, in one table.',
 })
 </script>
 
@@ -22,7 +27,7 @@ useSeoMeta({
         <p class="eyebrow mono">compare</p>
         <h1 class="cmp-title">Every operator, side by side.</h1>
         <p class="cmp-lead">
-          Same methodology, same columns. Tap a name for the full review.
+          Same facts for each operator, listed alphabetically. Tap a name for the full review.
         </p>
       </div>
     </section>
@@ -33,10 +38,10 @@ useSeoMeta({
           <thead>
             <tr>
               <th scope="col"><span class="cmp-th"><Building2 :size="14" aria-hidden="true" />Operator</span></th>
-              <th scope="col"><span class="cmp-th"><BadgeCheck :size="14" aria-hidden="true" />Licence</span></th>
-              <th scope="col"><span class="cmp-th"><Wallet :size="14" aria-hidden="true" />Min deposit</span></th>
-              <th scope="col"><span class="cmp-th"><Coins :size="14" aria-hidden="true" />Crypto</span></th>
-              <th scope="col"><span class="cmp-th"><Gift :size="14" aria-hidden="true" />Welcome bonus</span></th>
+              <th scope="col"><span class="cmp-th"><BadgeCheck :size="14" aria-hidden="true" />UKGC licence</span></th>
+              <th scope="col"><span class="cmp-th"><Hash :size="14" aria-hidden="true" />Number</span></th>
+              <th scope="col"><span class="cmp-th"><CalendarCheck :size="14" aria-hidden="true" />Checked</span></th>
+              <th scope="col"><span class="cmp-th"><Gift :size="14" aria-hidden="true" />Offers</span></th>
             </tr>
           </thead>
           <tbody>
@@ -50,10 +55,13 @@ useSeoMeta({
                   {{ o.name }}
                 </NuxtLink>
               </th>
-              <td>{{ topLicense(o) }}</td>
-              <td class="mono">€{{ o.minDepositEur }}</td>
-              <td>{{ o.cryptoSupported ? 'yes' : 'no' }}</td>
-              <td>{{ bonus(o) }}</td>
+              <td>{{ licenceStatus(o) }}</td>
+              <td class="mono">
+                <a v-if="ukLicence(o)" :href="ukLicence(o)!.registerUrl" rel="nofollow noopener" target="_blank">{{ ukLicence(o)!.number }}</a>
+                <span v-else>n/a</span>
+              </td>
+              <td class="mono">{{ ukLicence(o)?.checked ?? 'n/a' }}</td>
+              <td>See current offer terms on the operator&rsquo;s site. 18+, T&amp;Cs apply.</td>
             </tr>
           </tbody>
         </table>
@@ -84,7 +92,6 @@ useSeoMeta({
 .cmp-op:hover { color: var(--accent-primary); }
 .cmp-logo { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--bg-tertiary); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; padding: 4px; flex-shrink: 0; }
 .cmp-logo img { width: 100%; height: 100%; object-fit: contain; }
-.cmp-score { color: var(--accent-success); font-weight: 600; }
 .cmp-note { color: var(--text-tertiary); font-size: 13px; margin-top: var(--space-4); }
 .cmp-note a { color: var(--accent-primary); }
 </style>

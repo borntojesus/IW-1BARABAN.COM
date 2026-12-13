@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mockOperators } from '~/data/operators'
+import { mockOperators, sortOperators } from '~/data/operators'
 import {
   Dices, Trophy, Spade, Sparkles, ArrowRight, ListChecks, FileText, CalendarCheck,
   Ban, Eye, BadgeCheck, Handshake, Layers, Crown, ShieldCheck, Users,
@@ -17,41 +17,39 @@ const verticals = [
     slug: 'online-casinos',
     name: 'Online casinos',
     eyebrow: 'casino',
-    blurb: 'Crypto-native and EU-licensed casinos, scored on banking speed and license tier.',
+    blurb: 'Casinos with a UK Gambling Commission licence, checked on the public register.',
     count: mockOperators.filter(o => o.verticals.includes('casino')).length,
   },
   {
     slug: 'sports-betting',
     name: 'Sportsbooks',
     eyebrow: 'sportsbook',
-    blurb: 'Pre-match and live odds, bet builders, cash-out, analysed for fairness, not flash.',
+    blurb: 'Bookmakers with a UK Gambling Commission betting licence, checked on the public register.',
     count: mockOperators.filter(o => o.verticals.includes('sportsbook')).length,
   },
   {
     slug: 'poker',
     name: 'Poker rooms',
     eyebrow: 'poker',
-    blurb: 'Cash-game traffic, rake structures, rakeback: the metrics that actually move EV.',
+    blurb: 'Poker rooms with a UK Gambling Commission licence. None listed yet.',
     count: mockOperators.filter(o => o.verticals.includes('poker')).length,
   },
   {
     slug: 'slots',
     name: 'Slot sites',
     eyebrow: 'slot',
-    blurb: 'Provider depth, RTP transparency, free-spin terms that don\'t lock your money.',
+    blurb: 'Slot sites with a UK Gambling Commission licence, checked on the public register.',
     count: mockOperators.filter(o => o.verticals.includes('slot')).length,
   },
 ] as const
 
-const topOperators = computed(() =>
-  // Editorial (data) order, no numeric ranking.
-  mockOperators.slice(0, 5)
-)
+// Alphabetical, no numeric ranking and no paid placement.
+const topOperators = computed(() => sortOperators(mockOperators))
 
 const stats = {
   operators: mockOperators.length,
-  methodology: 'v2.4',
-  lastUpdated: '2026-04-30',
+  methodology: 'v3',
+  lastUpdated: mockOperators.map(o => o.lastVerified).sort().at(-1) ?? '',
 }
 
 useSeoMeta({
@@ -88,8 +86,8 @@ useSchemaOrg([
           <span class="gradient-text-violet">you can actually trust.</span>
         </h1>
         <p class="home-tagline">
-          Public methodology. Verified licenses,
-          honest bonus math, and an AI concierge that won't recommend an operator we haven't reviewed.
+          Every licence checked on the UK Gambling Commission register, every fact
+          with its source and date, and an AI concierge that only suggests operators we checked.
         </p>
 
         <div class="home-ai">
@@ -110,7 +108,7 @@ useSchemaOrg([
           <div class="home-stat">
             <component :is="CalendarCheck" class="home-stat-icon" :size="20" aria-hidden="true" />
             <p class="home-stat-value mono">{{ stats.lastUpdated }}</p>
-            <p class="home-stat-label mono">last verified</p>
+            <p class="home-stat-label mono">last checked</p>
           </div>
         </div>
       </div>
@@ -120,7 +118,7 @@ useSchemaOrg([
       <div class="container-page">
         <header class="home-section-head">
           <h2 class="home-section-title"><Layers :size="24" aria-hidden="true" />Pick a vertical</h2>
-          <p class="home-section-sub">Each hub lists the operators we review: same methodology across verticals.</p>
+          <p class="home-section-sub">Each hub lists the operators we review, checked the same way.</p>
         </header>
         <div class="home-vert-grid">
           <NuxtLink
@@ -149,7 +147,7 @@ useSchemaOrg([
         <header class="home-section-head">
           <h2 class="home-section-title"><Crown :size="24" aria-hidden="true" />Operators across all verticals</h2>
           <p class="home-section-sub">
-            <span class="mono">methodology v2.4</span>
+            Listed alphabetically. <span class="mono">methodology v3</span>
           </p>
         </header>
         <div class="home-op-grid">
@@ -164,12 +162,12 @@ useSchemaOrg([
         <div class="home-promise-grid">
           <div class="home-promise-item">
             <p class="home-promise-eyebrow mono"><Ban :size="18" aria-hidden="true" />no pay-to-rank</p>
-            <p class="home-promise-text">Editorial scores are not for sale. Operators can't pay to move up.</p>
+            <p class="home-promise-text">We do not score operators, and no one can pay for a place in our lists. Lists are alphabetical.</p>
           </div>
           <div class="home-promise-item">
             <p class="home-promise-eyebrow mono"><Eye :size="18" aria-hidden="true" />public methodology</p>
             <p class="home-promise-text">
-              Every weight is public. Every change is logged.
+              What we check and where each fact comes from is public.
               <NuxtLink to="/methodology">Read it</NuxtLink>.
             </p>
           </div>
@@ -180,7 +178,7 @@ useSchemaOrg([
           <div class="home-promise-item">
             <p class="home-promise-eyebrow mono"><Handshake :size="18" aria-hidden="true" />honest affiliate</p>
             <p class="home-promise-text">
-              We earn from affiliate links, never from positive coverage.
+              We may earn from affiliate links. That never changes what we write.
               <NuxtLink to="/affiliate-disclosure">How it works</NuxtLink>.
             </p>
           </div>

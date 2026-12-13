@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mockOperators, activeLicenses, noOutboundNotice, type Operator } from '~/data/operators'
+import { mockOperators, activeLicenses, noOutboundNotice, sortOperators, editorialByline, bonusFallbackNotice, type Operator } from '~/data/operators'
 import { Check, X, Gift, Landmark, BadgeCheck, ClipboardCheck, Layers, ThumbsUp, ThumbsDown, ExternalLink, Scale } from 'lucide-vue-next'
 
 const route = useRoute()
@@ -15,7 +15,7 @@ if (!operator.value) {
 const op = operator.value!
 
 const related = computed(() =>
-  mockOperators
+  sortOperators(mockOperators)
     .filter(o =>
       o.slug !== op.slug &&
       o.verticals.some(v => op.verticals.includes(v))
@@ -32,11 +32,8 @@ function tierLabel(t: 'tier1' | 'tier2' | 'offshore'): string {
   return 'Offshore'
 }
 
-function bonusValueAfterWagering(b: typeof primaryBonus.value): string {
-  if (!b || !b.bonusEur || !b.wagering) return 'n/a'
-  const ev = b.bonusEur * (1 - 0.04 * b.wagering * 0.97)
-  if (ev > 0) return `~€${Math.max(0, ev).toFixed(0)} expected value (96% slot RTP, ${b.wagering}× WR)`
-  return 'Negative EV at typical 96% RTP: bonus is unlikely to clear profitably'
+function sourceHost(url: string): string {
+  return url.replace(/^https?:\/\//, '').split('/')[0] ?? url
 }
 
 useSeoMeta({
@@ -56,7 +53,6 @@ useSchemaOrg([
     name: op.name,
     legalName: op.legalName,
     url: op.websiteUrl,
-    foundingDate: String(op.founded),
     parentOrganization: op.parent ? { '@type': 'Organization', name: op.parent } : undefined,
   }),
   {
@@ -65,10 +61,9 @@ useSchemaOrg([
     reviewBody: op.tldr,
     datePublished: op.lastVerified,
     author: {
-      '@type': 'Person',
-      name: op.reviewer.name,
-      jobTitle: op.reviewer.credentials,
-      url: `https://1baraban.com${op.reviewer.href}`,
+      '@type': 'Organization',
+      name: editorialByline,
+      url: 'https://1baraban.com/about',
     },
     publisher: { '@type': 'Organization', name: '1baraban', url: 'https://1baraban.com' },
     itemReviewed: {
@@ -113,7 +108,6 @@ useSchemaOrg([
                 :key="`${lic.authority}-surrendered`"
                 class="rev-chip mono"
               >{{ lic.authority }}: licence surrendered</span>
-              <span v-if="op.cryptoSupported" class="rev-chip mono">crypto</span>
             </div>
 
             <div class="rev-hero-actions">
@@ -129,8 +123,8 @@ useSchemaOrg([
           </div>
         </div>
         <figure v-if="op.screenshot" class="rev-shot">
-          <img :src="op.screenshot" :alt="`${op.name} homepage, captured ${op.lastVerified}`" width="1440" height="900" loading="lazy" decoding="async" />
-          <figcaption class="mono">{{ op.name }} homepage · captured {{ op.lastVerified }}</figcaption>
+          <img :src="op.screenshot" :alt="`${op.name} homepage`" width="1440" height="900" loading="lazy" decoding="async" />
+          <figcaption class="mono">{{ op.name }} homepage</figcaption>
         </figure>
       </div>
     </section>
@@ -142,7 +136,7 @@ useSchemaOrg([
       </div>
 
       <div class="rev-proscons" id="proscons">
-        <div class="rev-pros">
+        <div v-if="op.pros.length" class="rev-pros">
           <h2 class="rev-h2"><ThumbsUp :size="22" aria-hidden="true" />What works</h2>
           <ul>
             <li v-for="p in op.pros" :key="p"><Check class="rev-tick" :size="16" aria-hidden="true" />{{ p }}</li>
@@ -156,58 +150,33 @@ useSchemaOrg([
         </div>
       </div>
 
-      <section class="rev-section" id="bonus" v-if="primaryBonus">
-        <h2 class="rev-h2"><Gift :size="22" aria-hidden="true" />Bonus, decoded</h2>
+      <section class="rev-section" id="bonus">
+        <h2 class="rev-h2"><Gift :size="22" aria-hidden="true" />Offers</h2>
         <div class="rev-bonus-card">
-          <p class="rev-bonus-headline">{{ primaryBonus.headline }}</p>
-          <dl class="rev-bonus-grid">
-            <div v-if="primaryBonus.bonusEur">
-              <dt>Headline</dt>
-              <dd class="mono">€{{ primaryBonus.bonusEur }}</dd>
-            </div>
-            <div v-if="primaryBonus.freeSpins">
-              <dt>Free spins</dt>
-              <dd class="mono">{{ primaryBonus.freeSpins }}</dd>
-            </div>
-            <div v-if="primaryBonus.wagering">
-              <dt>Wagering</dt>
-              <dd class="mono">{{ primaryBonus.wagering }}×</dd>
-            </div>
-            <div v-if="primaryBonus.minDeposit">
-              <dt>Min deposit</dt>
-              <dd class="mono">€{{ primaryBonus.minDeposit }}</dd>
-            </div>
-            <div v-if="primaryBonus.expiryDays">
-              <dt>Expiry</dt>
-              <dd class="mono">{{ primaryBonus.expiryDays }}d</dd>
-            </div>
-          </dl>
-          <p class="rev-bonus-math">
-            <span class="rev-bonus-math-label mono">our math:</span>
-            {{ bonusValueAfterWagering(primaryBonus) }}
-          </p>
+          <template v-if="primaryBonus">
+            <p class="rev-bonus-headline">{{ primaryBonus.headline }}</p>
+            <p class="rev-bonus-math">
+              <span class="rev-bonus-math-label mono">source:</span>
+              <a :href="primaryBonus.source" rel="nofollow noopener" target="_blank">{{ sourceHost(primaryBonus.source) }}</a>,
+              checked <span class="mono">{{ primaryBonus.checked }}</span>. 18+, T&amp;Cs apply.
+            </p>
+          </template>
+          <p v-else class="rev-bonus-math">{{ bonusFallbackNotice }}</p>
         </div>
       </section>
 
-      <section class="rev-section" id="banking">
-        <h2 class="rev-h2"><Landmark :size="22" aria-hidden="true" />Banking & payouts</h2>
+      <section class="rev-section" id="facts">
+        <h2 class="rev-h2"><Landmark :size="22" aria-hidden="true" />Facts we checked</h2>
         <table class="rev-table">
           <tbody>
-            <tr>
-              <th>Minimum deposit</th>
-              <td class="mono">€{{ op.minDepositEur }}</td>
-            </tr>
-            <tr>
-              <th>Crypto support</th>
-              <td>{{ op.cryptoSupported ? 'Yes' : 'No' }}</td>
-            </tr>
-            <tr>
-              <th>Methods</th>
-              <td>{{ op.paymentMethods.join(', ') }}</td>
-            </tr>
-            <tr>
-              <th>24/7 live chat</th>
-              <td>{{ op.liveChat247 ? 'Yes' : 'No' }}</td>
+            <tr v-for="f in op.facts" :key="f.label">
+              <th>{{ f.label }}</th>
+              <td>
+                {{ f.value }}
+                <span class="rev-fact-src mono">
+                  <a :href="f.source" rel="nofollow noopener" target="_blank">{{ sourceHost(f.source) }}</a>, checked {{ f.checked }}
+                </span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -229,13 +198,14 @@ useSchemaOrg([
                 <span>#{{ lic.number }}</span>
               </template>
               <span aria-hidden="true"> · </span>
+              <span>checked {{ lic.checked }}</span>
+              <span aria-hidden="true"> · </span>
               <a :href="lic.registerUrl" rel="nofollow noopener" target="_blank">verify on register<ExternalLink :size="12" aria-hidden="true" /></a>
             </p>
           </li>
         </ul>
         <dl class="rev-corp">
           <div v-if="op.legalName"><dt>Legal entity</dt><dd>{{ op.legalName }}</dd></div>
-          <div><dt>Founded</dt><dd class="mono">{{ op.founded }}</dd></div>
           <div v-if="op.parent"><dt>Parent group</dt><dd>{{ op.parent }}</dd></div>
           <div><dt>Website</dt><dd><a :href="op.websiteUrl" rel="nofollow noopener" target="_blank">{{ op.websiteUrl.replace(/https?:\/\//, '') }} ↗</a></dd></div>
         </dl>
@@ -246,12 +216,11 @@ useSchemaOrg([
         <p class="rev-methodology-intro">
           What we check and where the facts come from is described in our
           <NuxtLink to="/methodology" class="rev-inline-link"><Scale :size="14" aria-hidden="true" />public methodology</NuxtLink>.
-          We do not publish a numeric rating.
+          We do not publish a numeric rating, and operators cannot pay for their place on this site.
         </p>
         <p class="rev-methodology-foot mono">
-          Verified {{ op.lastVerified }} by
-          <NuxtLink :to="op.reviewer.href">{{ op.reviewer.name }}</NuxtLink>
-          ({{ op.reviewer.credentials }}). Next review due {{ op.nextReviewDue }}.
+          Facts last checked {{ op.lastVerified }} by the
+          <NuxtLink to="/about">{{ editorialByline }}</NuxtLink>.
         </p>
       </section>
 
@@ -474,6 +443,7 @@ useSchemaOrg([
   line-height: 1.55;
   margin: 0;
 }
+.rev-fact-src { display: block; font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
 .rev-bonus-math-label {
   color: var(--accent-primary);
   text-transform: uppercase;

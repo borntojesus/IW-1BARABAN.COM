@@ -1,9 +1,9 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'About 1baraban',
-  description: 'Independent iGaming review platform, founded on the premise that gambling reviews should serve the player, not the operator.',
+  description: 'Who runs 1baraban and how we check gambling operators for readers in Great Britain.',
   ogTitle: 'About 1baraban',
-  ogDescription: 'Independent reviews. Public methodology. AI concierge that won\'t recommend operators we haven\'t reviewed.',
+  ogDescription: 'Licences checked on the UK Gambling Commission register, a source and date for every fact, no scores and no paid order.',
 })
 
 useSchemaOrg([
@@ -11,7 +11,7 @@ useSchemaOrg([
   defineOrganization({
     name: '1baraban',
     url: 'https://1baraban.com',
-    description: 'Independent iGaming review platform serving EU and global English-speaking players.',
+    description: 'Independent information site about licensed gambling operators for readers in Great Britain.',
   }),
 ])
 </script>
@@ -21,97 +21,79 @@ useSchemaOrg([
     <section class="about-hero hero-gradient">
       <div class="container-narrow about-hero-inner">
         <p class="about-eyebrow mono">about</p>
-        <h1 class="about-title">Reviews that serve players.<br/><span class="gradient-text-violet">Not operators.</span></h1>
+        <h1 class="about-title">Facts with sources.<br/><span class="gradient-text-violet">No scores.</span></h1>
         <p class="about-tagline">
-          1baraban is an independent review platform for online casinos,
-          sportsbooks, poker rooms, and slot sites. We exist because the
-          incumbent review sites largely don&rsquo;t: they sell their rankings.
+          1baraban is a small independent site about online casinos and
+          sportsbooks for readers in Great Britain. We check a few facts
+          carefully and show where each one came from.
         </p>
       </div>
     </section>
 
     <section class="container-narrow about-body">
-      <section class="about-section">
-        <h2 class="about-h2">Why we exist</h2>
+      <section class="about-section" id="team">
+        <h2 class="about-h2">Who writes it</h2>
         <p>
-          Most large iGaming review sites operate a pay-to-rank model in
-          everything but name. Operators pay six-figure sums and ascend
-          rankings; operators stop paying and disappear. The reader has no way
-          to know.
-        </p>
-        <p>
-          We took a different bet: that there&rsquo;s a sustainable readership
-          who will trust a site that publishes its scoring rubric, refuses to
-          accept payment for placement, and discloses every commercial
-          relationship in plain English. Affiliate revenue funds the operation.
-          Editorial independence runs the rankings.
+          Reviews are written and checked by the 1baraban editorial team. We do
+          not use individual reviewer bylines.
         </p>
       </section>
 
       <section class="about-section">
-        <h2 class="about-h2">What makes us different</h2>
+        <h2 class="about-h2">What we do</h2>
         <ul class="about-list">
           <li>
-            <p class="about-list-head">Public methodology, versioned</p>
+            <p class="about-list-head">Check the licence on the register</p>
             <p>
-              Every score on this site is the output of a published 6-pillar
-              rubric. The rubric is versioned (currently
-              <NuxtLink to="/methodology">v2.4</NuxtLink>) and changes are
-              logged. You can audit our reasoning end-to-end.
+              We look up each operator on the UK Gambling Commission public
+              register and record the licence number and the date we checked.
             </p>
           </li>
           <li>
-            <p class="about-list-head">Quarterly re-verification</p>
+            <p class="about-list-head">Read terms at the source</p>
             <p>
-              Operators change. Banking rails break, licences get suspended, support
-              degrades after a corporate sale. Every operator on the site is
-              re-verified quarterly: license-against-register, fresh
-              withdrawal test, complaint scrape, UX walkthrough.
+              Offers and terms come from the operator&rsquo;s own site. If we
+              cannot read them there, we do not publish them.
             </p>
           </li>
           <li>
-            <p class="about-list-head">AI concierge that doesn&rsquo;t hallucinate</p>
+            <p class="about-list-head">A source and date for every fact</p>
             <p>
-              Our <NuxtLink to="/ask">/ask concierge</NuxtLink> only recommends
-              operators we&rsquo;ve reviewed. If your query has no match in our
-              database, it says so, instead of inventing a recommendation.
+              Each fact on a review links to where it came from. Our
+              <NuxtLink to="/methodology">methodology</NuxtLink> explains the steps.
             </p>
           </li>
           <li>
-            <p class="about-list-head">Honest affiliate disclosure</p>
+            <p class="about-list-head">No paid placement</p>
             <p>
-              We earn from affiliate links. We never earn from positive coverage.
-              The
-              <NuxtLink to="/affiliate-disclosure">affiliate disclosure</NuxtLink>
-              explains exactly how the model works and where the boundary is.
+              Lists are alphabetical. We may earn from affiliate links, see the
+              <NuxtLink to="/affiliate-disclosure">affiliate disclosure</NuxtLink>,
+              but no operator can pay for a place or for what we write.
+            </p>
+          </li>
+          <li>
+            <p class="about-list-head">A chat that sticks to our data</p>
+            <p>
+              The <NuxtLink to="/ask">concierge</NuxtLink> only suggests operators
+              we checked on the UK Gambling Commission register.
             </p>
           </li>
         </ul>
       </section>
 
       <section class="about-section">
-        <h2 class="about-h2">Editorial standards</h2>
+        <h2 class="about-h2">What we do not do</h2>
         <p>
-          Every review carries a byline. Reviewers are independent contractors
-          with verifiable iGaming-industry backgrounds: compliance officers,
-          industry analysts, former platform engineers. Their credentials are
-          published with their bylines.
-        </p>
-        <p>
-          We do not accept gifts, comped accounts, or revenue-share
-          arrangements tied to specific operator rankings. We do test deposits
-          and withdrawals at our own expense as part of every review.
+          We do not open accounts, deposit money, place bets or request
+          withdrawals, and we do not give operators a score.
         </p>
       </section>
 
       <section class="about-section">
         <h2 class="about-h2">Who we serve</h2>
         <p>
-          We write primarily for EU and global English-speaking players who
-          want to make informed decisions in a market that is structurally
-          designed to confuse them. Our coverage is geared to readers who care
-          about licensing tier, banking reality, and bonus terms, not just
-          headline numbers.
+          Adults in Great Britain who want to check whether a gambling site is
+          licensed before they use it.
         </p>
         <p>
           18+ only. If gambling is causing you harm,

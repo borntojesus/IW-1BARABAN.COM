@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { operatorsByVertical } from '~/data/operators'
+import { operatorsByVertical, activeLicenses } from '~/data/operators'
 
+// Alphabetical, no scores, no paid placement.
 const operators = operatorsByVertical('poker')
+const licensedCount = operators.filter(o => activeLicenses(o).some(l => l.authority === 'UK Gambling Commission')).length
+const lastChecked = operators.map(o => o.lastVerified).sort().at(-1) ?? 'n/a'
 
 useSeoMeta({
-  title: 'Best poker rooms · independent reviews',
-  description: 'Poker room reviews. Cash-game traffic, rake structure, rakeback economics, analysed for grinder EV, not just sign-up bonuses.',
+  title: 'Poker rooms with a UK licence · independent reviews',
+  description: 'Poker room reviews. Licences checked on the UK Gambling Commission register, facts shown with source and date.',
   ogTitle: 'Poker room reviews · 1baraban',
-  ogDescription: 'Rake-structure-aware reviews of major poker rooms. EV-first scoring methodology.',
+  ogDescription: `${operators.length} reviewed. ${licensedCount} with an active UK Gambling Commission licence.`,
 })
 
 useSchemaOrg([
@@ -26,15 +29,15 @@ useSchemaOrg([
 <template>
   <VerticalHub
     vertical="poker"
-    title="Poker rooms, judged by EV."
-    tagline="Cash-game traffic, rake structure, rakeback math, MTT field strength: the metrics that move long-run win-rate, not just deposit bonuses."
-    intro="Poker is unforgiving, and the wrong room can cost a winning player money even when they're playing well. We score rooms on cash-game traffic at typical hours, rake cap structure, rakeback or loyalty programme value, MTT field strength, and bot/RTA enforcement. Bonuses are weighted lower here than in casino reviews, the rake structure dwarfs any welcome offer over a meaningful sample size."
+    title="Poker rooms, checked at the source."
+    tagline="Poker rooms with a UK Gambling Commission licence, checked on the public register."
+    intro="We have not reviewed any poker rooms yet. When we do, each one will be checked on the UK Gambling Commission public register, with the licence number and the date we checked it, and every other fact will show its source and date. The list will be alphabetical, with no scores and no paid placement."
     :operators="operators"
     :facts="[
-      { label: 'rooms reviewed', value: String(operators.length) || '0' },
-      { label: 'methodology', value: 'v2.4' },
-      { label: 'next review wave', value: 'Q3 2026' },
-      { label: 'editorial focus', value: 'EV-first' },
+      { label: 'operators reviewed', value: String(operators.length) },
+      { label: 'active UKGC licence', value: String(licensedCount) },
+      { label: 'methodology', value: 'v3' },
+      { label: 'last checked', value: lastChecked },
     ]"
   />
 </template>

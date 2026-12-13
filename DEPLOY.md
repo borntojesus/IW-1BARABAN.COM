@@ -94,7 +94,7 @@ VPN-only UAT since 2026-11-20: check every fix here before production. Reachable
 | Access | AdGuard CT 204 rewrite `uat-1baraban.antonyuk.org` to `192.168.31.213`; no Cloudflare tunnel rule, no public DNS record. Snippet `uat_gate` answers 403 to anything outside 192.168.31.0/24, 100.64.0.0/10 and to requests carrying `Cf-Connecting-Ip` |
 | Redirects | `deploy/netlify-to-caddy.mjs` converts the build's Netlify rules into `/etc/caddy/uat/1baraban.caddy`; Caddy restarts only when that file changed (validated first, old file restored on failure) |
 
-No noindex: the HTML is the production build. `/__uat.json` shows the published commit. The Caddy block adds `try_files {path} {path}/index.html {path}.html` so slash-less URLs serve without a redirect, like Netlify with pretty URLs off. Affiliate links: `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://uat-1baraban.antonyuk.org/go/stake` (302).
+No noindex: the HTML is the production build. `/__uat.json` shows the published commit. The Caddy block adds `try_files {path} {path}/index.html {path}.html` so slash-less URLs serve without a redirect, like Netlify with pretty URLs off. Affiliate links: `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://uat-1baraban.antonyuk.org/go/leovegas` (302).
 
 Verified 2026-11-20: from the LAN `/` is 200 with the production `<title>`; `dig @1.1.1.1 uat-1baraban.antonyuk.org` gives no answer (NXDOMAIN, nothing public to reach); a request with `Cf-Connecting-Ip` set gets 403.
 

@@ -36,15 +36,28 @@ export function generate(preview = false) {
   mkdirSync(scratch, { recursive: true });
   const dir = mkdtempSync(join(scratch, preview ? '1b-preview-' : '1b-production-'));
   const paths = new Set();
-  const rules = readFileSync(join(product, '_redirects'), 'utf8').trim().split('\n').map((line) => {
+  // Two kinds of rules: /go/<slug> 302s to partners, and internal 301s for removed pages
+  // (web/public/_redirects), e.g. /reviews/stake -> /online-casinos.
+  const rules = [];
+  const moved = [];
+  for (const line of readFileSync(join(product, '_redirects'), 'utf8').trim().split('\n')) {
+    if (!line.trim()) continue;
     const [from, target, status, ...extra] = line.trim().split(/\s+/);
-    assert(!extra.length && line.length <= 1000 && /^\/go\/[a-z0-9-]+$/.test(from) && status === '302');
+    assert(!extra.length && line.length <= 1000, line);
+    if (status === '301') {
+      assert(/^\/[a-z0-9/-]+$/.test(from) && /^\/[a-z0-9/-]*$/.test(target), line);
+      moved.push([from, target]);
+      continue;
+    }
+    assert(/^\/go\/[a-z0-9-]+$/.test(from) && status === '302', line);
     const url = new URL(target);
     assert(url.protocol === 'https:' && url.hostname !== apex && !url.username && !url.password);
-    return [from, target];
-  });
-  assert(rules.length > 0 && rules.length <= 2000 && new Set(rules.map(([p]) => p)).size === rules.length);
+    rules.push([from, target]);
+  }
+  const all = [...rules, ...moved];
+  assert(rules.length > 0 && all.length <= 2000 && new Set(all.map(([p]) => p)).size === all.length);
   const redirects = Object.fromEntries(rules);
+  const permanent = Object.fromEntries(moved);
   const write = (path, data) => {
     assert(!paths.has(path), `Duplicate asset: ${path}`);
     paths.add(path);
@@ -115,7 +128,7 @@ export default { async fetch(request, env) {
     digest.update(`${path}\0${bytes.length}\0`).update(bytes);
   }
   assert(paths.size < 20_000 && maxBytes <= 25 * 1024 * 1024);
-  return { dir, sitemap, redirects, files: paths.size, maxBytes, dynamic: 0, digest: digest.digest('hex') };
+  return { dir, sitemap, redirects, permanent, files: paths.size, maxBytes, dynamic: 0, digest: digest.digest('hex') };
 }
 
 export async function smoke(base, bundle, { preview = false, live = false, fetcher = fetch } = {}) {
@@ -150,6 +163,11 @@ export async function smoke(base, bundle, { preview = false, live = false, fetch
   for (const [path, target] of Object.entries(bundle.redirects)) {
     const r = await get(path, 302); // Never follow partners.
     assert.equal(r.headers.get('location'), target, path);
+    await r.body?.cancel();
+  }
+  for (const [path, target] of Object.entries(bundle.permanent ?? {})) {
+    const r = await get(path, 301);
+    assert.equal(new URL(r.headers.get('location') ?? '', base).pathname, target, path);
     await r.body?.cancel();
   }
   for (const path of ['/__pages_missing__', '/reviews/__pages_missing__', '/go/__pages_missing__']) {

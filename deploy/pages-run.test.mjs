@@ -53,6 +53,10 @@ function fixture({ exists = false, failAfterSwitch = false, badToken = false } =
         headers.set('Location', bundle.redirects[path]);
         return new Response(null, { status: 302, headers });
       }
+      if (bundle.permanent?.[path]) {
+        headers.set('Location', bundle.permanent[path]);
+        return new Response(null, { status: 301, headers });
+      }
       const file = path === '/' ? 'index.html' : /\.[^/]+$/.test(path) ? path.slice(1) : `${path.slice(1)}.html`;
       let bytes;
       try { bytes = readFileSync(join(bundle.dir, file)); } catch { return new Response(readFileSync(join(bundle.dir, '404.html')), { status: 404, headers }); }
